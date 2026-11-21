@@ -141,18 +141,73 @@
       try {
         await cargarScript(base + "ort.min.js");
         global.ort.env.wasm.wasmPaths = new URL(base, location.href).href;
-        global.ort.env.wasm.numThreads = global.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
+        // varios núcleos (si el servidor dio aislamiento entre orígenes) y el modelo en un hilo aparte (proxy):
+        // así la página no se congela mientras YOLOX revisa una foto
+        global.ort.env.wasm.numThreads = global.crossOriginIsolated ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)) : 1;
+        global.ort.env.wasm.proxy = true;
         return global.ort;
       } catch { /* prueba la siguiente */ }
     }
     throw new Error("No se pudo cargar ONNX Runtime (ni la copia local ni desde internet). Corre: python scripts/yolox/bajar_ort.py");
   }
 
+  /** Una imagen (o el recuadro de un video) a JPEG, como máximo `lado` px de ancho. */
+  function aJpeg(fuente, roi, lado = 640) {
+    const sw = fuente.videoWidth || fuente.width, sh = fuente.videoHeight || fuente.height;
+    const r = roi || { x: 0, y: 0, w: sw, h: sh }, f = Math.min(1, lado / r.w);
+    const c = document.createElement("canvas");
+    c.width = Math.round(r.w * f); c.height = Math.round(r.h * f);
+    c.getContext("2d").drawImage(fuente, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height);
+    return new Promise(ok => c.toBlob(b => ok({ blob: b, w: c.width, h: c.height }), "image/jpeg", 0.9));
+  }
+
+  /**
+   * YOLOX en Python, en el servidor local (scripts/servidor.py → POST /api/detectar, scripts/yolox/detector.py).
+   * Usa el mismo modelo (frontend/modelos/etiquetas.onnx) y los mismos umbrales, pero con onnxruntime nativo:
+   * unas 5 a 10 veces más rápido que en el navegador. Falla (y se usa el navegador) si el servidor no lo ofrece.
+   */
+  async function cargarServidor(opciones = {}) {
+    const probar = async fuente => {
+      const { blob, w, h } = await aJpeg(fuente, null);
+      const t0 = performance.now();
+      const r = await fetch("/api/detectar", { method: "POST", body: blob, headers: { "Content-Type": "image/jpeg" } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || `el servidor respondió ${r.status}`);
+      return { j, w, h, ms: performance.now() - t0 };
+    };
+    const prueba = document.createElement("canvas"); prueba.width = 64; prueba.height = 48;
+    prueba.getContext("2d").fillRect(0, 0, 64, 48);
+    await probar(prueba);   // carga el modelo en el servidor; si no puede, se lanza el error
+    return {
+      tam: 416, nClases: null, backend: "servidor", nombre: "YOLOX en Python (servidor local)",
+      async detectar(fuente, roi, ops = {}) {
+        const { j, w, h, ms } = await probar(roi ? recorte(fuente, roi) : fuente);
+        const cajas = j.detecciones.map(d => ({
+          nombre: d.clase, clase: CLASES.indexOf(d.clase), puntaje: d.confianza,
+          x: d.caja[0] / w, y: d.caja[1] / h, w: (d.caja[2] - d.caja[0]) / w, h: (d.caja[3] - d.caja[1]) / h,
+        }));
+        return { ...vistaDesdeCajas(cajas, { ...opciones, ...ops }), ms, msModelo: j.ms };
+      },
+    };
+  }
+
+  /** Copia el recuadro a un lienzo propio (para mandarlo al servidor sin el resto de la imagen). */
+  function recorte(fuente, r) {
+    const c = document.createElement("canvas");
+    c.width = Math.round(r.w); c.height = Math.round(r.h);
+    c.getContext("2d").drawImage(fuente, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height);
+    return c;
+  }
+
   /**
    * Carga el modelo. origen: URL (por defecto modelos/etiquetas.onnx) o ArrayBuffer (archivo elegido a mano).
+   * Con la URL por defecto prueba primero el servidor local (más rápido); si no está, corre en el navegador.
    * Devuelve un detector con detectar(fuente, roi) → Promise<vista>. Las detecciones van de a una (una sola sesión).
    */
   async function cargar(origen = "modelos/etiquetas.onnx", opciones = {}) {
+    if (origen === "modelos/etiquetas.onnx" && opciones.servidor !== false) {
+      try { return await cargarServidor(opciones); } catch (e) { console.warn("YOLOX en el servidor no disponible, se usa el navegador:", e.message); }
+    }
     const ort = await cargarOrt();
     let bytes = origen;
     if (typeof origen === "string") {
@@ -195,7 +250,7 @@
     }
 
     return {
-      tam, nClases, nombre: typeof origen === "string" ? origen : "modelo cargado a mano",
+      tam, nClases, backend: "navegador", nombre: typeof origen === "string" ? "YOLOX en el navegador" : "modelo cargado a mano (navegador)",
       detectar(fuente, roi, ops = {}) {
         const p = cola.then(() => detectarAhora(fuente, roi, ops));
         cola = p.catch(() => {});

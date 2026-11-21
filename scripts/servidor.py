@@ -431,6 +431,10 @@ class Manejador(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Cache-Control", "no-store, must-revalidate")
         self.send_header("Expires", "0")
+        # aislamiento entre orígenes: permite que YOLOX use varios núcleos en el navegador (SharedArrayBuffer).
+        # "credentialless" deja seguir cargando las fuentes de Google sin cambiarlas.
+        self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+        self.send_header("Cross-Origin-Embedder-Policy", "credentialless")
         super().end_headers()
 
     # No ensuciar la consola con cada POST de la API: solo errores.

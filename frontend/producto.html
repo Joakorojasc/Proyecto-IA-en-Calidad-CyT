@@ -699,7 +699,7 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
 <script src="disparo.js?v=3"></script>
 <script src="simulacion.js?v=2"></script>
 <script src="botella.js?v=3"></script>
-<script src="yolox.js?v=1"></script>
+<script src="yolox.js?v=2"></script>
 <script src="fuentes.js?v=3"></script>
 <script src="salud.js?v=1"></script>
 <script src="respaldo.js?v=1"></script>
@@ -776,7 +776,9 @@ async function cargarYolox(origen) {
   S.yolox = null; S.yoloxError = ""; pintarDetector();
   try {
     S.yolox = await Yolox.cargar(origen);
-    S.yoloxInfo = `${origen instanceof ArrayBuffer ? "Modelo cargado a mano" : "frontend/modelos/etiquetas.onnx"} · entrada ${S.yolox.tam} px · ${S.yolox.nClases} clases`;
+    S.yoloxInfo = S.yolox.backend === "servidor"
+      ? "frontend/modelos/etiquetas.onnx · corre en Python en el servidor local (rápido)"
+      : `${origen instanceof ArrayBuffer ? "Modelo cargado a mano" : "frontend/modelos/etiquetas.onnx"} · corre en el navegador · entrada ${S.yolox.tam} px · ${S.yolox.nClases} clases`;
   } catch (e) { S.yoloxError = e.message; }
   pintarDetector(); pintarChip(); pintarEstado();
 }
@@ -1050,7 +1052,12 @@ function pasoReal(st, t) {
       + (st.vivo?.ms ? ` YOLOX: ${Math.round(st.vivo.ms)} ms por foto.` : ""));
     if (t - (st.tVivo || 0) > 300 && !st.vivoEnCurso) {
       st.tVivo = t; st.vivoEnCurso = true;
-      detectarReal(f.imagen, r).then(v => { st.vivo = v; st.tVivoOk = performance.now(); pintarVe(st.id, v, true); })
+      detectarReal(f.imagen, r).then(v => {
+        st.vivo = v; const ahora = st.tVivoOk = performance.now();
+        // la confianza de una foto sola oscila (reflejos, ruido de la cámara): se muestra lo mejor del último segundo
+        st.hist = (st.hist || []).filter(h => ahora - h.t < 1200); st.hist.push({ t: ahora, v });
+        pintarVe(st.id, suavizarVistas(st.hist.map(h => h.v)), true);
+      })
         .catch(e => textoEst(st, "Error del detector: " + e.message)).finally(() => { st.vivoEnCurso = false; });
     }
   }
@@ -1150,6 +1157,19 @@ function emitir(st, vista, t, extra) {
   st.ultimo = vista;
   pintarVe(st.id, vista);
   for (const b of S.emp.llega(st.id, vista, t, extra)) registrarBotella(b);
+}
+/** Junta varias lecturas seguidas de la misma cámara: por etiqueta, la mayor probabilidad (solo YOLOX trae prob). */
+function suavizarVistas(vs) {
+  const u = vs.at(-1);
+  if (!u || typeof u.frontal?.prob !== "number") return u;
+  const r = { ...u };
+  for (const k of ["frontal", "trasera"]) {
+    const prob = Math.max(...vs.map(v => v[k]?.prob ?? 0)), visto = prob >= Yolox.BASE.umbralVer;
+    r[k] = { visto, prob, confianza: visto ? prob : 1 - prob };
+  }
+  const vistas = ["frontal", "trasera"].filter(k => r[k].visto);
+  r.ve = vistas.length === 2 ? "ambas" : vistas.length ? vistas[0] : "ninguna";
+  return r;
 }
 function pintarVe(e, v, enVivo = false) {
   $(`ve-${e}-h`).textContent = enVivo ? "Ahora ve:" : "Última botella:";

@@ -109,6 +109,15 @@ const pruebas = {
     const otra = textura(W, H, 99);
     assert.strictEqual(correr([normal, { ms: 6000, libre: false, f: r => cuadro(r, { escena: otra }) }, normal]).ciegas.length, 0);
   },
+  "6d. fondo liso y botellas pasando por el costado desde el arranque: nunca ciega"() {
+    // la plantilla no debe aprender la botella como parte del fondo (si no, la cámara queda en 'posicion' para siempre)
+    const liso = new Float32Array(W * H).fill(150);
+    const conBotella = x0 => { const e = Float32Array.from(liso); for (let y = 0; y < H; y++) for (let x = Math.max(0, x0); x < Math.min(W, x0 + 40); x++) e[y * W + x] = 40; return e; };
+    const pasa = { ms: 1000, f: (r, t) => cuadro(r, { escena: conBotella(Math.round(((t % 1000) / 1000) * 60)) }) };   // cruza solo el tercio izquierdo
+    const vacio = { ms: 800, f: r => cuadro(r, { escena: liso }) };
+    const { ciegas } = correr([pasa, pasa, vacio, pasa, vacio, pasa, vacio, { ms: 5000, f: r => cuadro(r, { escena: liso }) }]);
+    assert.strictEqual(ciegas.length, 0, JSON.stringify(ciegas.map(e => e.causa)));
+  },
   "7. cambio de luz gradual (±30 en 20 s): nada"() {
     const brillo = t => t < 5000 ? 0 : t < 15000 ? 30 * (t - 5000) / 10000 : 30 - 60 * (t - 15000) / 10000;
     assert.strictEqual(correr([{ ms: 25000, f: (r, t) => cuadro(r, { brillo: brillo(t) }) }]).ciegas.length, 0);

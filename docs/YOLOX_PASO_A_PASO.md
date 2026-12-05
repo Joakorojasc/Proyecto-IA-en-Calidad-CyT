@@ -163,6 +163,8 @@ Si un paso da error, copia el mensaje completo y mándalo: la instalación de YO
 
 Para volver al método anterior, elige **Clásico**: la calibración de 14 pasos sigue guardada.
 
+**Dónde corre:** con la página abierta desde `scripts/servidor.py`, el modelo corre en **Python en el servidor** (`scripts/yolox/detector.py`, mismo modelo y mismos umbrales), unas 5 a 10 veces más rápido que en el navegador. Si el servidor no puede (falta `onnxruntime` u `opencv-python`), corre en el navegador, en varios núcleos y sin congelar la pantalla.
+
 **Probado sin modelo real:** el pre y post proceso tiene pruebas automáticas (`node scripts/test_yolox.js`). Además, la app completa se probó en Chrome con un modelo de prueba de la misma forma que YOLOX: carga el motor desde `frontend/vendor/ort/`, detecta la frontal (94%), descarta la etiqueta de una botella vecina y rechaza por falta de trasera. Con el modelo entrenado de verdad falta medir cuánto acierta y cuánto tarda en tu PC.
 
 ## Probar el modelo fuera de la app (Python)

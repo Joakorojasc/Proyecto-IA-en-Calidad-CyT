@@ -49,6 +49,7 @@
     bloquesX: 8, bloquesY: 4,   // la plantilla se compara por bloques
     minBloques: 4,              // bloques con textura necesarios para juzgar la posición
     cuadrosPlantilla: 10,       // cuadros libres para aprender la plantilla del fondo
+    fondoQuieto: 0.01,          // fracción máxima de puntos que cambian de un cuadro al siguiente para aprender la plantilla
     adaptaPlantilla: 0.02,      // qué tan rápido la plantilla sigue al fondo (solo bloques que calzan bien)
     cadaNitidez: 1,             // se mide la nitidez de la franja cada tantos cuadros libres (es barata)
     cadaPosicion: 3,            // se compara con la plantilla cada tantos cuadros libres
@@ -81,14 +82,14 @@
     const o = { ...BASE, ...opciones };
     let w0, h0, previo, tUltimoCambio, tPrimer, nuevos, sanos, cuentaNit, cuentaPos, sinSenal;
     let inicio, borrosa, posicionMal, nit;
-    let plantilla, suma, cuadrosFondo, pw, ph;
+    let plantilla, suma, cuadrosFondo, pw, ph, anteriorFondo;
     let lecturas, aviso, desdeAviso;
     let ciega, desdeCiega, tSano, nivelPrevio, desde, ultimo;
 
     function reiniciar() {
       w0 = h0 = 0; previo = null; tUltimoCambio = 0; tPrimer = null; nuevos = 0; sanos = 0; cuentaNit = 0; cuentaPos = 0; sinSenal = false;
       inicio = {}; borrosa = false; posicionMal = false; nit = { ref: null, primeras: [], ventana: [] };
-      plantilla = null; suma = null; cuadrosFondo = 0;
+      plantilla = null; suma = null; cuadrosFondo = 0; anteriorFondo = null;
       lecturas = []; aviso = false; desdeAviso = 0;
       ciega = null; desdeCiega = 0; tSano = null; nivelPrevio = "aprendiendo"; desde = 0;
       ultimo = { nivel: "aprendiendo", causa: null, texto: TEXTOS.aprendiendo, desde: 0 };
@@ -106,7 +107,7 @@
       w0 = w; h0 = h; previo = new Uint8Array(w * h); nuevos = 0; cuentaNit = 0; cuentaPos = 0;
       nit = { ref: null, primeras: [], ventana: [] }; borrosa = false; posicionMal = false;
       pw = Math.ceil(w / 2); ph = Math.ceil(h / 2);
-      plantilla = null; suma = new Float32Array(pw * ph); cuadrosFondo = 0;
+      plantilla = null; suma = new Float32Array(pw * ph); cuadrosFondo = 0; anteriorFondo = null;
     }
 
     /**
@@ -134,8 +135,19 @@
      */
     function revisarPosicion(g, w, h) {
       if (!plantilla) {
-        for (let y = 0, j = 0; y < h; y += 2) for (let x = 0; x < w; x += 2, j++) suma[j] += g[y * w + x];
-        if (++cuadrosFondo >= o.cuadrosPlantilla) { plantilla = suma.map(v => v / cuadrosFondo); suma = null; }
+        // la plantilla se aprende solo con la imagen quieta: si pasa una botella por un costado mientras aprende,
+        // se empieza de nuevo (si no, la botella quedaría "pegada" en el fondo y la cámara pasaría a SIN VISIÓN)
+        const muestra = new Float32Array(pw * ph);
+        let dif = 0;
+        for (let y = 0, j = 0; y < h; y += 2) for (let x = 0; x < w; x += 2, j++) {
+          muestra[j] = g[y * w + x];
+          if (anteriorFondo && Math.abs(muestra[j] - anteriorFondo[j]) > 25) dif++;   // el ruido de la cámara no llega a 25; algo que se mueve, sí
+        }
+        const quieta = !anteriorFondo || dif / muestra.length <= o.fondoQuieto;
+        anteriorFondo = muestra;
+        if (!quieta) { suma.fill(0); cuadrosFondo = 0; return; }
+        for (let j = 0; j < muestra.length; j++) suma[j] += muestra[j];
+        if (++cuadrosFondo >= o.cuadrosPlantilla) { plantilla = suma.map(v => v / cuadrosFondo); suma = null; anteriorFondo = null; }
         return;
       }
       if (++cuentaPos % o.cadaPosicion) return;

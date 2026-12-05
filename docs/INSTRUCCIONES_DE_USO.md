@@ -10,7 +10,7 @@ Quality AI mira cada botella con una o dos cámaras, una a cada lado de la líne
 - Una o dos cámaras USB fijas, **cada una en un puerto USB distinto**.
 - Una botella con sus dos etiquetas y una botella **sin etiquetas**, para enseñarle al programa.
 
-Para abrirlo, en la carpeta del proyecto ejecuta `python3 scripts/servidor.py` y abre `http://localhost:8000/frontend/producto.html` en Chrome. Si después de una actualización ves la versión antigua, recarga con **Cmd + Shift + R** (Mac) o **Ctrl + Shift + R** (Windows).
+Para abrirlo, en la carpeta del proyecto ejecuta `python3 scripts/servidor.py` y abre `http://localhost:8000/frontend/producto.html` en Chrome. Si otro programa ya usa el puerto 8000 (la página muestra algo como `{"detail":"Not Found"}`), usa otro: `python3 scripts/servidor.py 8010` y abre `http://127.0.0.1:8010/frontend/producto.html`. Si después de una actualización ves la versión antigua, recarga con **Cmd + Shift + R** (Mac) o **Ctrl + Shift + R** (Windows).
 
 El servidor solo acepta conexiones desde el mismo computador. Si de verdad hace falta abrirlo desde otro equipo de la red, usa `python3 scripts/servidor.py --red` (cualquiera en esa red podrá entrar).
 
@@ -31,6 +31,12 @@ En **Calibración → Detector de etiquetas**:
 
 - **YOLOX (modelo entrenado)**, recomendado: copia el modelo a `frontend/modelos/etiquetas.onnx` (guía: `docs/YOLOX_PASO_A_PASO.md`). No necesita los 14 pasos: ajusta el recuadro y revisa con **Ahora ve**. Las dos cámaras deciden juntas con la probabilidad de cada etiqueta: OK desde 90%, dudosa entre 50% y 90%, rechazo bajo 50%.
 - **Clásico (fotos de calibración)**: sigue el paso 3. Sirve para partir sin modelo, pero falla con la botella girada.
+
+**Dónde corre YOLOX:** si abriste la página con `scripts/servidor.py`, el modelo corre en **Python, en ese mismo servidor** (necesita `pip install onnxruntime opencv-python`): unos 40 ms por foto, y la pantalla no se congela. Calibración dice "corre en Python en el servidor local". Si el servidor no puede, corre en el navegador (más lento). Bajo cada cámara, en modo prueba, aparece "YOLOX: X ms por foto": a 10.000 botellas por hora conviene que sea menos de ~180 ms.
+
+**Umbral de aprobación:** con 90%, una botella buena vista con 89% por una sola cámara queda como dudosa. Mientras el modelo se entrena con fotos de la línea, conviene probar con 85%.
+
+**Dos cámaras enfrentadas:** en **Ajustes → Juntar las 2 cámaras**, pon el **desfase en 0 ms**: las dos ven la botella al mismo tiempo.
 
 **Dos cámaras iguales (dos Pc02):** en el menú aparecen como "n.º 1 (ab12)" y "n.º 2 (cd34)". Tapa una con la mano para saber cuál es cuál.
 
@@ -64,6 +70,15 @@ Cada botella queda como:
 ## 5. La alerta
 
 Cuando falta una etiqueta, la pantalla se pone **roja** y suena un pitido hasta que aprietas **Reconocer** (o Enter). Si se juntan varios rechazos seguidos aparece **Revisar etiquetadora**: puede que se haya acabado un rollo o que la etiquetadora esté atascada.
+
+### Validación con un operario (prueba en la línea)
+
+Para comprobar el sistema en una línea donde un operario revisa las etiquetas a mano: **Ajustes → Alerta para el operador → Modo validación con operario**.
+
+- Por cada botella que el sistema rechaza suena **un pitido corto**, sin la ventana roja: no interrumpe el trabajo.
+- En **Monitoreo**, aprieta **R** (o el botón dorado) cada vez que el operario saca una botella.
+- El panel compara las dos decisiones: **coinciden**, **solo el sistema** (posible falsa alarma) y **solo el operario** (el sistema la dejó pasar: lo más importante de revisar).
+- Un rechazo y un retiro se emparejan si están a menos de 10 s (ajustable). **Descargar comparación (CSV)** deja todo en Excel.
 
 ### Cámara sin visión
 

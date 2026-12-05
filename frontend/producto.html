@@ -83,6 +83,7 @@ button,input,select{font:inherit;color:inherit}
 .card h2 .note{font-weight:400;text-transform:none;letter-spacing:0;color:var(--faint);font-size:12px}
 .pad{padding:16px 22px 20px}
 .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:20px;align-items:start}
+.val-panel{border-top:1px solid var(--line);padding:14px 22px 18px;display:grid;gap:12px}.val-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.val-tiles{grid-template-columns:repeat(5,1fr)}
 .cols.una{grid-template-columns:minmax(0,760px)}
 #seg-det{justify-self:start}
 .detector-card{margin-bottom:20px}
@@ -415,6 +416,19 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
           <button class="btn gold" id="btn-sim" hidden>Comenzar simulación</button>
           <button class="btn primary" id="btn-reg">Registrar botella <span class="k">Espacio</span></button>
         </div>
+        <div id="val-panel" class="val-panel" hidden>
+          <div class="val-head"><b>Validación con operario</b><span class="hint">Pitido por cada rechazo del sistema · tecla R cuando el operario saca una botella</span><span class="grow"></span>
+            <button class="btn gold" id="val-retiro">Operario sacó una botella <span class="k">R</span></button>
+            <button class="btn sm" id="val-csv">Descargar comparación (CSV)</button>
+            <button class="btn sm" id="val-reset">Empezar de nuevo</button></div>
+          <div class="tiles val-tiles">
+            <div class="tile"><div class="v" id="val-sis">0</div><div class="l">Rechazos del sistema</div></div>
+            <div class="tile"><div class="v" id="val-op">0</div><div class="l">Retiros del operario</div></div>
+            <div class="tile ok"><div class="v" id="val-ok">0</div><div class="l">Coinciden</div></div>
+            <div class="tile"><div class="v" id="val-solosis">0</div><div class="l">Solo el sistema</div></div>
+            <div class="tile bad"><div class="v" id="val-soloop">0</div><div class="l">Solo el operario (se le habría pasado al sistema)</div></div>
+          </div>
+        </div>
         <div class="alert warn aviso-sim" id="aviso-1cam" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span id="aviso-1cam-t"></span></div>
       </div>
 
@@ -518,6 +532,9 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
             <h2>Alerta para el operador</h2>
             <div class="ajustes">
               <button class="toggle" id="sonido" aria-pressed="true">Sonido en la alerta <span class="sw"></span></button>
+              <button class="toggle" id="validacion" aria-pressed="false">Modo validación con operario <span class="sw"></span></button>
+              <small class="hint" style="margin-top:-8px">Para probar en paralelo con un operario en la línea: un pitido corto por cada botella rechazada, sin ventana que detenga el trabajo. En Monitoreo, la tecla <b>R</b> marca cada botella que el operario saca, y se comparan las dos decisiones.</small>
+              <label class="slider"><span class="row"><span>Emparejar un retiro del operario con un rechazo del sistema si están a menos de</span><b id="valv-v">10 s</b></span><input type="range" id="valv" min="2" max="30" step="1" value="10"><small>Depende de cuánto demora la botella en llegar desde las cámaras hasta el operario.</small></label>
               <label class="slider"><span class="row"><span>Avisar "revisar etiquetadora" con</span><b id="racha-v">3 rechazos seguidos</b></span><input type="range" id="racha" min="2" max="10" step="1" value="3"></label>
               <div><button class="btn" id="probar-alerta">Probar la alerta</button></div>
             </div>
@@ -724,7 +741,7 @@ const MS_CUADRO = 1000 / 30;
 const BASE_CFG = {
   tol: 30, roiW: 50, roiH: 70, botella: 80, sombra: true, producto: null, auto: true, sens: 50,
   desfase: 100, ventana: 150, racha: 3, sonido: true, expo: false,
-  detector: "clasico", umbralOk: 90, umbralRechazo: 50,
+  detector: "clasico", umbralOk: 90, umbralRechazo: 50, validacion: false, valVentana: 10,
   sim: { porHora: 10000, pRacha: 1, largo: 8, pSuelta: 2, mezcla: 60, luz: 20, movida: 10 },
   fuentes: { A: { tipo: "camara", deviceId: null }, B: { tipo: "simulada" } },
 };
@@ -1402,6 +1419,7 @@ function registrarBotella(b) {
   const porCamara = b.final === "NO_REVISADA" && (ciegas.length || EST.some(e => S.est[e]?.sv?.nivel === "ciega"));
   const vig = porCamara ? { seguidos: S.vig.seguidos, racha: false, avisoNuevo: false } : S.vig.botella(b.final);
   if (b.final !== "OK") avisar(ev, vig);
+  pintarValidacion();
   S.ultimaBotella = ev;
   pintarEstado(); pintarFeed();
 }
@@ -1486,6 +1504,7 @@ function sonar() {
 }
 function avisar(ev, vig) {
   if (S.estres) return;
+  if (cfg.validacion && ev.n) { sonarCorto(); return; }   // prueba con operario: un pitido por botella, sin detener nada
   const a = S.alerta;
   if (a) {
     a.mas++;
@@ -1500,12 +1519,60 @@ function avisar(ev, vig) {
   }
   if (vig.racha) { $("al-racha").hidden = false; $("al-racha").textContent = `Revisar etiquetadora: ${vig.seguidos} rechazos seguidos.`; }
 }
+function sonarCorto() {
+  if (!cfg.sonido || !audio) return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.type = "square"; o.frequency.value = 988; g.gain.value = 0.09;
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.18);
+}
+
+/* ---------- validación con operario: el sistema decide en paralelo y se compara con quien saca botellas a mano ---------- */
+S.retiros = leer("qa-retiros", []);
+S.valT0 = leer("qa-val-t0", Date.now());
+function compararValidacion() {
+  const v = cfg.valVentana * 1000;
+  const sis = S.reg.filter(ev => ev.t >= S.valT0 && ev.final !== "OK").map(ev => ({ ev, par: null })).sort((a, b) => a.ev.t - b.ev.t);
+  const ops = [...S.retiros].sort((a, b) => a - b).map(t => ({ t, par: null }));
+  for (const o of ops) {   // a cada retiro, el rechazo libre más cercano dentro de la ventana
+    let mejor = null;
+    for (const x of sis) if (!x.par && Math.abs(x.ev.t - o.t) <= v && (!mejor || Math.abs(x.ev.t - o.t) < Math.abs(mejor.ev.t - o.t))) mejor = x;
+    if (mejor) { mejor.par = o; o.par = mejor; }
+  }
+  return { sis, ops, pares: ops.filter(o => o.par).length };
+}
+function pintarValidacion() {
+  $("val-panel").hidden = !cfg.validacion;
+  if (!cfg.validacion) return;
+  const r = compararValidacion();
+  $("val-sis").textContent = r.sis.length; $("val-op").textContent = r.ops.length; $("val-ok").textContent = r.pares;
+  $("val-solosis").textContent = r.sis.length - r.pares; $("val-soloop").textContent = r.ops.length - r.pares;
+}
+function retiroOperario() {
+  if (!cfg.validacion) return;
+  S.retiros.push(Date.now()); guardar("qa-retiros", S.retiros); pintarValidacion();
+}
+$("val-retiro").onclick = retiroOperario;
+$("val-reset").onclick = () => {
+  if (!confirm("¿Empezar la comparación de nuevo? Se borran los retiros marcados (el registro de botellas se mantiene).")) return;
+  S.retiros = []; S.valT0 = Date.now(); guardar("qa-retiros", S.retiros); guardar("qa-val-t0", S.valT0); pintarValidacion();
+};
+$("val-csv").onclick = () => {
+  const r = compararValidacion(), q = v => `"${String(v ?? "").replace(/"/g, '""')}"`, h = t => new Date(t).toLocaleString("es-CL");
+  const filas = [["Botella", "Hora del sistema", "Decisión del sistema", "Motivo", "Hora del retiro del operario", "Diferencia (s)", "Resultado"]];
+  for (const x of r.sis) filas.push([tag(x.ev.n), h(x.ev.t), x.ev.final === "NO_REVISADA" ? "No revisada" : "Rechazo", x.ev.motivo, x.par ? h(x.par.t) : "", x.par ? ((x.par.t - x.ev.t) / 1000).toFixed(1).replace(".", ",") : "", x.par ? "Coinciden" : "Solo el sistema"]);
+  for (const o of r.ops.filter(o => !o.par)) filas.push(["", "", "", "", h(o.t), "", "Solo el operario"]);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + filas.map(f => f.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+  a.download = `quality-ai-validacion-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+};
+
 function reconocer() { S.alerta = null; $("alerta").hidden = true; $("al-racha").hidden = true; clearInterval(pitido); }
 $("al-ok").onclick = reconocer;
 $("probar-alerta").onclick = () => avisar({ n: 0, t: Date.now(), final: "RECHAZO", faltan: ["trasera"], motivo: "Prueba de la alerta.", sombra: cfg.sombra }, { racha: false });
 
 document.addEventListener("keydown", e => {
   if (!$("alerta").hidden) { if (e.key === "Enter" || e.key === "Escape") { e.preventDefault(); reconocer(); } return; }
+  if ((e.key === "r" || e.key === "R") && cfg.validacion && S.vista === "monitoreo" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) { e.preventDefault(); retiroOperario(); return; }
   if (e.code !== "Space" || /INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement?.tagName)) return;
   if (S.vista === "monitoreo") { e.preventDefault(); registrarAMano(); }
   else if (S.vista === "calibracion") { e.preventDefault(); capturar(); }
@@ -1665,6 +1732,10 @@ function interruptor(id, k, alCambiar) {
 interruptor("sombra", "sombra");
 interruptor("auto", "auto", () => { for (const e of EST) S.est[e]?.disparo?.reiniciar(); });
 interruptor("sonido", "sonido");
+interruptor("validacion", "validacion", pintarValidacion);
+$("valv").value = cfg.valVentana; $("valv-v").textContent = cfg.valVentana + " s";
+$("valv").oninput = e => { cfg.valVentana = +e.target.value; $("valv-v").textContent = cfg.valVentana + " s"; guardarCfg(); pintarValidacion(); };
+pintarValidacion();
 interruptor("expo", "expo", async () => {
   const msgs = [];
   for (const e of EST) if (S.est[e]?.fuente?.tipo === "camara") msgs.push(`Cámara ${e}: ${(await S.est[e].fuente.exposicionCorta(cfg.expo)).motivo}`);

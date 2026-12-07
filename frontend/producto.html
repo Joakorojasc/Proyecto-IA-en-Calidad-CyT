@@ -883,7 +883,8 @@ async function armar() {
     const st = S.est[e] = { id: e, cv: $("cv-" + e), fuente: null, disparo: null, nucleo: null, mejor: null, k: -1, perdidos: 0, nitidez: [], movidas: 0, lecturas: 0, txt: "", ultimo: null, salud: null, sv: null };
     pintarSalud(e);
     const t = tipoDe(e);
-    if (t !== "ninguna") st.salud = Salud.crear();
+    // el vigilante es para cámaras (y las simuladas): un video grabado salta de escena y lo confundiría
+    if (t !== "ninguna" && t !== "video") st.salud = Salud.crear();
     $("sello-" + e).hidden = t !== "simulada";
     $("on-" + e).hidden = true;
     $("empty-" + e).hidden = false;
@@ -1052,10 +1053,10 @@ requestAnimationFrame(bucle);
 function pasoReal(st, t) {
   const f = st.fuente;
   if (!f?.lista()) { if (f && st.salud) manejarSalud(st, st.salud.sinImagen(t), t); return; }
-  const r = roiDe(f.imagen), puede = cfg.auto && listoReal();
+  const r = roiDe(f.imagen), puede = cfg.auto && listoReal() && !!st.disparo;   // disparo: puede faltar un instante mientras se arma la estación
   if (puede) {
     const res = st.disparo.paso(f.imagen, r, t);
-    if (res.gris) manejarSalud(st, conAtasco(st, st.salud.cuadro(res.gris, res.w, res.h, t, { libre: res.estado === "libre" }), res.atascada, t), t);
+    if (res.gris && st.salud) manejarSalud(st, conAtasco(st, st.salud.cuadro(res.gris, res.w, res.h, t, { libre: res.estado === "libre" }), res.atascada, t), t);
     if (res.evento === "botella") lecturaReal(st, res.cuadro, res.razon, t, "Automático");
     if (st.sv?.nivel === "ciega") textoEst(st, "SIN VISIÓN · " + st.sv.texto);
     else textoEst(st, res.evento === "luz" ? "Cambió la luz: volviendo a aprender el fondo…"
@@ -1248,7 +1249,7 @@ function avisarCiega(e, r) {
   $("al-t").textContent = `CÁMARA ${e} SIN VISIÓN`;
   $("al-p").textContent = `${hora(Date.now())} · ${r.texto} Mientras dure, las botellas no se revisan y cuentan como No revisadas.`;
   $("al-mas").textContent = ""; $("al-racha").hidden = true;
-  $("alerta").hidden = false; $("al-ok").focus();
+  $("alerta").hidden = false; $("al-ok").focus(); pausarVideos(true);
   sonar(); clearInterval(pitido); pitido = setInterval(sonar, 2000);
 }
 function recuperoCiega(e, seg) {
@@ -1514,7 +1515,7 @@ function avisar(ev, vig) {
     $("al-t").textContent = ev.final === "NO_REVISADA" ? "BOTELLA NO REVISADA" : ev.faltan.length === 2 ? "SIN ETIQUETAS" : `FALTA ETIQUETA ${ev.faltan[0].toUpperCase()}`;
     $("al-p").textContent = `${tag(ev.n)} · ${hora(ev.t)} · ${ev.motivo}${ev.sombra ? " (modo sombra: se marca, no se expulsa)" : ""}`;
     $("al-mas").textContent = "";
-    $("alerta").hidden = false; $("al-ok").focus();
+    $("alerta").hidden = false; $("al-ok").focus(); pausarVideos(true);
     sonar(); clearInterval(pitido); pitido = setInterval(sonar, 2000);
   }
   if (vig.racha) { $("al-racha").hidden = false; $("al-racha").textContent = `Revisar etiquetadora: ${vig.seguidos} rechazos seguidos.`; }
@@ -1566,7 +1567,20 @@ $("val-csv").onclick = () => {
   a.download = `quality-ai-validacion-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
 };
 
-function reconocer() { S.alerta = null; $("alerta").hidden = true; $("al-racha").hidden = true; clearInterval(pitido); }
+/** Con videos de prueba como cámaras: se detienen mientras la alerta está abierta, para ver la botella que la causó. */
+function pausarVideos(pausa) {
+  for (const e of EST) {
+    const f = S.est[e]?.fuente;
+    if (f?.tipo === "video") pausa ? f.imagen.pause() : f.imagen.play().catch(() => {});
+  }
+}
+/** El vigilante vuelve a aprender la imagen de referencia y se borra cualquier "sin visión" anterior. */
+function reiniciarVigilante(st) {
+  if (!st?.salud) return;
+  if (st.sv?.nivel === "ciega") registrarEvento({ tipo: "recuperada", estacion: st.id, causa: st.causaCiega || null, texto: "Se reaprendió el fondo con la cámara sin visión.", duracionMs: null });
+  st.salud.reiniciar(); st.sv = null; st.atasco = null; pintarSalud(st.id); pintarEstado();
+}
+function reconocer() { S.alerta = null; $("alerta").hidden = true; $("al-racha").hidden = true; clearInterval(pitido); pausarVideos(false); }
 $("al-ok").onclick = reconocer;
 $("probar-alerta").onclick = () => avisar({ n: 0, t: Date.now(), final: "RECHAZO", faltan: ["trasera"], motivo: "Prueba de la alerta.", sombra: cfg.sombra }, { racha: false });
 
@@ -1727,10 +1741,12 @@ $("sim-aplicar").onclick = () => { armar(); alerta("Simulación reiniciada con l
 
 function interruptor(id, k, alCambiar) {
   $(id).setAttribute("aria-pressed", cfg[k]);
-  $(id).onclick = () => { cfg[k] = !cfg[k]; $(id).setAttribute("aria-pressed", cfg[k]); guardarCfg(); alCambiar?.(); };
+  // blur: si el botón queda con el foco, la barra espaciadora lo volvería a apretar en vez de registrar la botella
+  $(id).onclick = () => { cfg[k] = !cfg[k]; $(id).setAttribute("aria-pressed", cfg[k]); $(id).blur(); guardarCfg(); alCambiar?.(); };
 }
 interruptor("sombra", "sombra");
-interruptor("auto", "auto", () => { for (const e of EST) S.est[e]?.disparo?.reiniciar(); });
+// al encender o apagar el disparo se parte de cero: sin un "sin visión" que quedó de antes
+interruptor("auto", "auto", () => { for (const e of EST) { S.est[e]?.disparo?.reiniciar(); reiniciarVigilante(S.est[e]); } });
 interruptor("sonido", "sonido");
 interruptor("validacion", "validacion", pintarValidacion);
 $("valv").value = cfg.valVentana; $("valv-v").textContent = cfg.valVentana + " s";
@@ -1746,11 +1762,7 @@ $("producto").onchange = e => { cfg.producto = e.target.value; guardarCfg(); };
 document.querySelectorAll("[data-fondo]").forEach(b => b.onclick = () => {
   const st = S.est[b.dataset.fondo];
   st?.disparo?.reiniciar(); st?.nucleo?.reiniciar();
-  if (st?.salud) {
-    // el vigilante aprende de nuevo la imagen de referencia (la cámara pudo moverse a propósito)
-    if (st.sv?.nivel === "ciega") registrarEvento({ tipo: "recuperada", estacion: st.id, causa: st.causaCiega || null, texto: "Se reaprendió el fondo con la cámara sin visión.", duracionMs: null });
-    st.salud.reiniciar(); st.sv = null; st.atasco = null; pintarSalud(st.id); pintarEstado();
-  }
+  reiniciarVigilante(st);   // la cámara pudo moverse a propósito
 });
 
 function pintarCamarasInfo() {

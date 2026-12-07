@@ -15,7 +15,7 @@ Abre **http://localhost:8000/frontend/producto.html** en Chrome. El modelo va en
 
 | Documento | Para qué |
 |---|---|
-| `docs/Traspaso_Quality_AI.pdf` | Resumen para seguir con el proyecto: qué hay, cómo se usa, cómo se mejora y los próximos pasos. |
+| `docs/Documentacion_Quality_AI.pdf` | Documentación del software: cómo funciona, instalación, funcionalidades, estructura y dónde modificar. |
 | `docs/INSTRUCCIONES_DE_USO.md` | Manual de la app, paso a paso. |
 | `docs/YOLOX_PASO_A_PASO.md` | Cómo juntar fotos, marcarlas, entrenar el modelo y cargarlo en la app. |
 

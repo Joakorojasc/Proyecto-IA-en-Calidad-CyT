@@ -170,7 +170,7 @@ def p_csv(base, carpeta):
     fila12 = next(l.split(";") for l in lineas if ";B00012;" in l)
     d = dict(zip(enc, fila12))
     assert d["confianza frontal A"] == "0,8" and d["confianza trasera B"] == "0,05", d
-    assert d["faltan"] == "trasera" and d["modo sombra"] == "no" and d["dudosa A"] == "no", d
+    assert d["faltan"] == "trasera" and "modo sombra" not in d and d["dudosa A"] == "no", d
     assert d["foto A"].endswith("_B00012_A.jpg"), d
     assert "vieja" not in texto
     st, h, b = pedir(base, "/api/registro.csv?desde=2026-01-15&hasta=2026-01-15")

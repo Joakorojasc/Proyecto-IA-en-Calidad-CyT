@@ -2,7 +2,7 @@
  *
  * Mira una franja angosta al centro del recuadro y avisa cuando terminó de pasar una botella, con su cuadro más nítido.
  * Supone cámara fija y botellas separadas: una botella tapa la franja, sigue de largo, y la franja vuelve a quedar libre.
- * No sabe de etiquetas: solo decide cuándo revisar. La revisión la hace Motor.presencia().
+ * No sabe de etiquetas: solo decide cuándo revisar. La revisión la hace el modelo (yolox.js).
  */
 (function (global) {
   const ANCHO = 160;               // la zona se achica a este ancho para compararla con el fondo

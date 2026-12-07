@@ -17,7 +17,7 @@ Las fotos se ven en el navegador en http://localhost:8000/datos/fotos/...
 
 API (todo responde JSON, salvo los CSV):
     POST /api/botellas      {"sesion": "...", "botellas": [{n, t, producto, final, faltan, sinVer,
-                             motivo, sombra, modo, A, B, verdad, simFalla, fotos: {A, B}}]}
+                             motivo, modo, A, B, verdad, simFalla, fotos: {A, B}}]}
                             Fotos como "data:image/jpeg;base64,...". No duplica: (sesion, n) es único
                             y si la botella ya estaba no se reescribe su foto.
                             → {"ok", "guardadas", "repetidas", "fotos": {"12": {"A": "datos/fotos/..."}},
@@ -29,8 +29,8 @@ API (todo responde JSON, salvo los CSV):
     GET  /api/registro.csv?desde=AAAA-MM-DD&hasta=AAAA-MM-DD   botellas para Excel (por defecto hoy)
     GET  /api/eventos.csv?desde=...&hasta=...                  eventos para Excel (por defecto hoy)
     POST /api/detectar      el cuerpo es la foto JPEG tal cual (no JSON). Detector YOLOX en Python (scripts/yolox/detector.py),
-                            con el mismo modelo que la página (frontend/modelos/etiquetas.onnx). La página no
-                            lo usa (corre YOLOX en el navegador): es para probar el modelo desde afuera.
+                            con el modelo frontend/modelos/etiquetas.onnx. La página lo usa para revisar cada
+                            foto; si no responde, la página corre el modelo en el navegador.
                             → {"ok", "ms", "detecciones": [{"clase", "confianza", "caja": [x1, y1, x2, y2]}]}
 Si quedan menos de 500 MB libres (o QA_MIN_LIBRE_MB) se guardan las filas pero no las fotos,
 y la respuesta trae "sinEspacio": true.
@@ -363,22 +363,21 @@ def a_csv(encabezado, filas):
 
 def csv_botellas(almacen, desde, hasta):
     filas = almacen.consultar(
-        "SELECT fecha, hora, sesion, n, producto, final, faltan, motivo, sombra,"
+        "SELECT fecha, hora, sesion, n, producto, final, faltan, motivo,"
         " a_ve, a_cf, a_ct, a_dudosa, a_fuente, a_movida,"
         " b_ve, b_cf, b_ct, b_dudosa, b_fuente, b_movida, verdad, foto_a, foto_b"
         " FROM botellas WHERE fecha BETWEEN ? AND ? ORDER BY t, sesion, n", (desde, hasta))
     enc = ["fecha", "hora", "sesión", "botella", "producto", "resultado", "faltan", "motivo",
-           "modo sombra",
            "cámara A ve", "confianza frontal A", "confianza trasera A", "dudosa A", "fuente A",
            "foto movida A",
            "cámara B ve", "confianza frontal B", "confianza trasera B", "dudosa B", "fuente B",
            "foto movida B",
            "verdad simulación", "foto A", "foto B"]
     salida = []
-    for (fecha, hora, sesion, n, producto, final, faltan, motivo, sombra,
+    for (fecha, hora, sesion, n, producto, final, faltan, motivo,
          ave, acf, act, adu, afu, amo, bve, bcf, bct, bdu, bfu, bmo, verdad, fa, fb) in filas:
         salida.append([fecha, hora, sesion, f"B{n:05d}", producto or "", final or "", lista(faltan),
-                       motivo or "", si_no(sombra),
+                       motivo or "",
                        ave or "", dec(acf), dec(act), si_no(adu), afu or "", si_no(amo),
                        bve or "", dec(bcf), dec(bct), si_no(bdu), bfu or "", si_no(bmo),
                        lista(verdad), fa or "", fb or ""])

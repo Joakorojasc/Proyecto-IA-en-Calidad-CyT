@@ -1,10 +1,4 @@
+# Python 3.10 o superior
+opencv-python   # cámara, fotos y videos
+onnxruntime     # corre el modelo YOLOX en el servidor
 numpy
-pillow
-pyyaml
-scikit-image
-# Para DINOv2:
-# torch
-# torchvision
-# Para probar YOLOX desde Python (scripts/yolox/detector.py y /api/detectar):
-# opencv-python
-# onnxruntime

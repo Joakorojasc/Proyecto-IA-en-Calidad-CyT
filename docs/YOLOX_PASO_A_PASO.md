@@ -9,7 +9,7 @@
 - **Licencia Apache 2.0:** uso comercial gratis. La alternativa más conocida, YOLO de Ultralytics, es AGPL: exige comprar licencia o publicar todo el código.
 - **Dónde se usa este tipo de modelo:** control de calidad en líneas de producción (piezas faltantes, etiquetas, tapas), conteo de productos, autos autónomos, drones, cámaras de seguridad y retail.
 
-**En Quality AI reemplaza solo "el ojo"** (`motor.js`). El disparo automático, juntar las 2 cámaras, las alertas, el registro y la prueba de capacidad siguen igual.
+**En Quality AI es "el ojo"** de las cámaras reales. El disparo automático, juntar las 2 cámaras, las alertas y el registro son aparte y no cambian al entrenar un modelo nuevo.
 
 ## Resumen del camino
 
@@ -21,16 +21,17 @@
 | 4 | Preparar el dataset | Tu PC | 2 min |
 | 5 | Entrenar | Google Colab (GPU gratis) | 30–60 min |
 | 6 | Probar y exportar el modelo (.onnx) | Colab | 10 min |
-| 7 | Conectarlo a la app | Claude / Manuel | — |
+| 7 | Conectarlo a la app | Tu PC | 2 min |
 
 ## 1. Instalar
 
 Necesitas Python 3.10 o superior. En la carpeta del proyecto:
 
 ```bash
-git pull origin mvp-dos-vistas
-pip install opencv-python
+pip install -r requirements.txt
 ```
+
+El entrenamiento no corre en tu PC sino en Google Colab (paso 5): ahí se instala YOLOX.
 
 ## 2. Juntar fotos (con la cámara Pc02, en vivo)
 
@@ -46,7 +47,7 @@ python scripts/yolox/capturar_fotos.py --camara 1 --fps 2 --minutos 3
 
 **Cómo grabar (lo más importante es la VARIEDAD):**
 
-1. **Gira la botella despacio**, varias vueltas completas. **Pasa muchas veces por la posición "de lado"**, que es donde el método actual falla.
+1. **Gira la botella despacio**, varias vueltas completas. **Pasa muchas veces por la posición "de lado"**, que es la más difícil.
 2. **Muévela**: más a la izquierda, a la derecha, más cerca y más lejos, deslizándola como si pasara por la línea.
 3. **Cambia la luz** cada minuto: luz de techo, ventana, lámpara de costado.
 4. **Cambia el fondo** una o dos veces: pared, cartulina, una repisa con cosas.
@@ -100,12 +101,12 @@ Comprime esa carpeta (`etiquetas.zip`) y súbela a tu Google Drive.
 # 2) Tus datos (desde Drive) y la configuración del proyecto
 from google.colab import drive; drive.mount('/content/drive')
 !unzip -q /content/drive/MyDrive/etiquetas.zip -d datasets/
-!wget -q https://raw.githubusercontent.com/Joakorojasc/Proyecto-IA-en-Calidad-CyT/mvp-dos-vistas/scripts/yolox/exp_etiquetas.py
+!cp /content/drive/MyDrive/exp_etiquetas.py .
 !wget -q https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.pth
 !ls datasets/etiquetas
 ```
 
-Si el repositorio es privado, el `wget` de `exp_etiquetas.py` falla. En ese caso súbelo a mano con el ícono de carpeta de Colab, a `/content/YOLOX/`, o crea el archivo con `%%writefile exp_etiquetas.py` pegando su contenido.
+Junto a `etiquetas.zip`, sube a tu Drive el archivo `scripts/yolox/exp_etiquetas.py` del proyecto: es la configuración del entrenamiento (2 clases, entrada de 416 px).
 
 **Ojo con el zip:** a Drive se sube `etiquetas.zip`, que es la carpeta `datasets\etiquetas` que arma `preparar_dataset.py`, no el zip que exporta Roboflow. En Windows: clic derecho sobre `datasets\etiquetas` → *Enviar a → Carpeta comprimida*. `!ls datasets/etiquetas` tiene que mostrar `annotations  train2017  val2017`.
 
@@ -153,30 +154,25 @@ La demo de YOLOX escribe nombres de clases de COCO ("person", "bicycle"). Ignór
 
 Si un paso da error, copia el mensaje completo y mándalo: la instalación de YOLOX a veces necesita ajustes según la versión de Colab.
 
-## 6. Conectarlo a la app (ya está programado)
+## 6. Conectarlo a la app
 
-1. Copia `etiquetas.onnx` a **`frontend/modelos/etiquetas.onnx`**.
-2. Solo la primera vez, con internet, baja el motor para que funcione sin conexión en la línea: `python scripts/yolox/bajar_ort.py`. Sin este paso, la página lo descarga de internet cada vez.
-3. Abre la app y ve a **Calibración → Detector de etiquetas → YOLOX (modelo entrenado)**. Debe decir "modelo cargado · entrada 416 px · 2 clases". También puedes elegir otro archivo con **Cargar otro modelo**.
-4. Con YOLOX **no se usan los 14 pasos**: se ocultan. Solo ajusta el recuadro a la botella y revisa con **Ahora ve**, girándola una vuelta. Sobre la imagen se dibujan las cajas que encontró: **dorada = frontal, azul = trasera**. Las cajas tenues son de botellas vecinas y no cuentan.
-5. En **Monitoreo**, con el disparo apagado (modo prueba), cada cámara muestra en vivo "Frontal: sí (94%)" y cuántos ms tarda YOLOX por foto.
+1. Copia `etiquetas.onnx` a **`frontend/modelos/etiquetas.onnx`** (reemplaza el anterior; guarda una copia del antiguo por si el nuevo resulta peor).
+2. Abre la app y ve a **Cámaras y modelo**. Aprieta **Volver a cargar el modelo**: debe decir "cargado" y "Corre en Python, en el servidor local".
+3. Pon una botella en el recuadro y gírala una vuelta mirando **Ahora ve**. Sobre la imagen se dibujan las cajas que encontró: **dorada = frontal, azul = trasera**. Las cajas tenues son de botellas vecinas y no cuentan.
+4. En **Monitoreo**, con el disparo automático apagado (modo prueba), cada cámara muestra en vivo "Frontal: sí (94%)" y cuántos ms tarda por foto.
 
-Para volver al método anterior, elige **Clásico**: la calibración de 14 pasos sigue guardada.
-
-**Dónde corre:** con la página abierta desde `scripts/servidor.py`, el modelo corre en **Python en el servidor** (`scripts/yolox/detector.py`, mismo modelo y mismos umbrales), unas 5 a 10 veces más rápido que en el navegador. Si el servidor no puede (falta `onnxruntime` u `opencv-python`), corre en el navegador, en varios núcleos y sin congelar la pantalla.
-
-**Probado sin modelo real:** el pre y post proceso tiene pruebas automáticas (`node scripts/test_yolox.js`). Además, la app completa se probó en Chrome con un modelo de prueba de la misma forma que YOLOX: carga el motor desde `frontend/vendor/ort/`, detecta la frontal (94%), descarta la etiqueta de una botella vecina y rechaza por falta de trasera. Con el modelo entrenado de verdad falta medir cuánto acierta y cuánto tarda en tu PC.
+**Dónde corre:** con la página abierta desde `scripts/servidor.py`, el modelo corre en **Python en el servidor** (`scripts/yolox/detector.py`), unos 40 ms por foto. Si al servidor le falta `onnxruntime` u `opencv-python`, corre en el navegador, más lento. Para que el navegador no dependa de internet en ese caso, corre una vez `python scripts/yolox/bajar_ort.py` con conexión.
 
 ## Probar el modelo fuera de la app (Python)
 
-Para revisar fotos sueltas o medir el modelo sin abrir el navegador. Usa el mismo :
+Para revisar fotos sueltas o medir el modelo sin abrir el navegador:
 
 ```bash
 pip install opencv-python onnxruntime
 python scripts/yolox/detector.py foto.jpg      # imprime las cajas y guarda foto_cajas.jpg con las cajas dibujadas
 ```
 
-El servidor ofrece lo mismo en `POST /api/detectar` (el cuerpo es el JPEG tal cual; la página no lo usa):
+La app usa lo mismo a través del servidor, en `POST /api/detectar` (el cuerpo es el JPEG tal cual):
 
 ```bash
 curl --data-binary @foto.jpg http://localhost:8000/api/detectar
@@ -192,13 +188,13 @@ Las dos cámaras miran la línea desde lados opuestos. **La decisión es de las 
 - Para cada etiqueta, YOLOX da en cada cámara la probabilidad de que esté (pA, pB). Se juntan: **P = 1 − (1 − pA) × (1 − pB)**.
   - A ve la frontal con 0,96 y B no la ve: P = 0,96 → la frontal está.
   - Botella de lado: A y B ven la misma etiqueta a medias, cada una con 0,7: P = 1 − 0,3 × 0,3 = **0,91** → está. Dos vistas parciales que coinciden suman confianza.
-- **OK** si P ≥ 90% en la frontal **y** en la trasera.
-- **Dudosa** si alguna queda entre 50% y 90%: se rechaza, se marca "dudosa" y se guarda la foto de las dos cámaras para revisarla.
+- **OK** si P ≥ 85% en la frontal **y** en la trasera.
+- **Dudosa** si alguna queda entre 50% y 85%: se rechaza, se marca "dudosa" y se guarda la foto de las dos cámaras para revisarla.
 - **Rechazo** si alguna queda bajo 50%: falta esa etiqueta (el motivo dice cuál y con qué probabilidad).
 - **No revisada** si una cámara no vio la botella: rechazo, nunca OK.
 - Solo cuentan las etiquetas de la botella del centro del recuadro, no las de las botellas vecinas.
 
-Los umbrales (90% y 50%) se cambian en **Calibración → Detector de etiquetas**. Se ajustan con la prueba real: la meta es **0 botellas sin etiqueta aprobadas**.
+La exigencia para aprobar (85%) se cambia en **Cámaras y modelo**. Se ajusta con la prueba de validación: la meta es **0 botellas sin etiqueta aprobadas**.
 
 ## Dónde poner las 2 cámaras (todas las posiciones de la botella)
 
@@ -239,4 +235,3 @@ Requisitos que hacen que hoy quede fuera:
 - Una **carta de color de referencia** (tipo ColorChecker) visible para calibrar cada cámara.
 - Una **etiqueta maestra por SKU**: requiere identificar el SKU primero, que también está fuera del MVP.
 
-**Propuesta para la reunión:** "La colorimetría queda fuera del alcance del MVP. Se puede agregar como tercera capa sobre YOLOX, comparando la etiqueta recortada contra una etiqueta maestra en CIELAB (ΔE), pero exige luz controlada, cámaras calibradas con una carta de color y una etiqueta maestra por SKU."

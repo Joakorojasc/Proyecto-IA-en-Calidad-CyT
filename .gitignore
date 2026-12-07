@@ -14,3 +14,6 @@ datasets/
 *.pth
 frontend/vendor/
 frontend/modelos/*.onnx
+
+# El modelo entrenado sí se puede subir (unos 20 MB), para que el repositorio quede completo
+!frontend/modelos/etiquetas.onnx

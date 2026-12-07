@@ -24,7 +24,7 @@
    * La decisión es CONJUNTA: si A ve solo la frontal y B solo la trasera, la botella tiene las dos y pasa.
    *  - Con detector YOLOX (las vistas traen prob): OK si P ≥ umbrales.ok en las dos etiquetas; RECHAZO si alguna
    *    queda bajo umbrales.rechazo; en medio, RECHAZO marcado como dudoso (para revisar con la foto).
-   *  - Con el detector clásico (sin prob): OK si alguna cámara vio cada etiqueta.
+   *  - Con el detector simple de las cámaras simuladas (sin prob): OK si alguna cámara vio cada etiqueta.
    */
   function fusionar(lecturas, umbrales = UMBRALES) {
     const est = Object.keys(lecturas);

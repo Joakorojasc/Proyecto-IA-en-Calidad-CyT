@@ -1,7 +1,5 @@
-# Modelos de Quality AI
+# Modelo de Quality AI
 
-Copia aquí el modelo YOLOX entrenado con el nombre **`etiquetas.onnx`** (lo exporta el paso 5 de `docs/YOLOX_PASO_A_PASO.md`).
+Aquí va el modelo YOLOX entrenado, con el nombre **`etiquetas.onnx`** (lo exporta el paso 5 de `docs/YOLOX_PASO_A_PASO.md`).
 
-En **Calibración → Detector de etiquetas → YOLOX**, la página lo carga solo. También se puede elegir otro archivo con **Cargar otro modelo**.
-
-El `.onnx` no se sube al repositorio (pesa ~20 MB): se comparte por Drive.
+La app lo carga sola al abrirse. Si lo reemplazas por uno nuevo, ve a **Cámaras y modelo → Volver a cargar el modelo**. Guarda una copia del modelo anterior por si el nuevo resulta peor.

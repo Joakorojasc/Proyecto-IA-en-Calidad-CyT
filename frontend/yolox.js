@@ -1,10 +1,11 @@
 /* Quality AI · detector YOLOX (red neuronal entrenada con fotos marcadas).
  *
- * Reemplaza al detector clásico de motor.js cuando hay un modelo entrenado (frontend/modelos/etiquetas.onnx).
+ * Es el detector de las cámaras reales. El modelo está en frontend/modelos/etiquetas.onnx.
  * Recibe el recuadro de una cámara y devuelve la misma "vista" que motor.js, más la probabilidad de cada etiqueta:
  *   { frontal: { visto, confianza, prob }, trasera: { ... }, ve, dudosa, cajas: [...], ms }
  *
- * Corre en el navegador con ONNX Runtime Web. Las funciones de pre y post proceso son puras
+ * Corre en Python, en el servidor local (POST /api/detectar), y si no hay servidor, en el navegador con
+ * ONNX Runtime Web. Las funciones de pre y post proceso son puras
  * (sin página) y se prueban con: node scripts/test_yolox.js
  */
 (function (global) {

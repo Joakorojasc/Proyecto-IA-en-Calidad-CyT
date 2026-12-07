@@ -1,10 +1,10 @@
 /* Quality AI · motor de inspección.
  *
- * Funciones puras: reciben imágenes y devuelven números. No tocan la página ni guardan estado,
- * así el producto final y el simulador pueden usar el mismo cerebro.
+ * Funciones puras: reciben imágenes y devuelven números. No tocan la página ni guardan estado.
  *
- * MVP: ¿hay etiqueta? Se calibra con fotos de botellas CON etiqueta (y, si se tienen, SIN etiqueta)
- * y cada foto nueva se compara contra ellas. La misma huella del simulador: tonos de gris y bordes.
+ * Hoy se usa solo para las cámaras SIMULADAS (simulación y prueba de capacidad): un detector simple que
+ * compara la imagen con fotos de referencia (tonos de gris y bordes). Las cámaras reales usan el modelo
+ * YOLOX (yolox.js). También trae funciones de imagen que usa el disparo (reducir).
  */
 (function (global) {
   const W = 160, H = 160;          // tamaño al que se lleva la zona de la etiqueta

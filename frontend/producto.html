@@ -47,8 +47,6 @@ button,input,select{font:inherit;color:inherit}
 .side-foot .who{font-size:13px}.side-foot .who span{display:block;color:#8A99AD;font-size:11.5px}
 .mvp{font-size:11px;color:#8A99AD;padding:0 12px;line-height:1.5}
 .mvp b{color:var(--gold-soft);font-weight:500}
-.to-sim{color:#AEBBCC;text-decoration:none;font-size:12.5px}
-.to-sim:hover{color:#fff}
 
 /* ---------- barra superior ---------- */
 .main{display:flex;flex-direction:column;min-width:0}
@@ -84,9 +82,6 @@ button,input,select{font:inherit;color:inherit}
 .pad{padding:16px 22px 20px}
 .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:20px;align-items:start}
 .val-panel{border-top:1px solid var(--line);padding:14px 22px 18px;display:grid;gap:12px}.val-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.val-tiles{grid-template-columns:repeat(5,1fr)}
-.cols.una{grid-template-columns:minmax(0,760px)}
-#seg-det{justify-self:start}
-.detector-card{margin-bottom:20px}
 .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
 .stack{display:flex;flex-direction:column;gap:20px;min-width:0}
 
@@ -174,7 +169,6 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .res .d{width:8px;height:8px;border-radius:50%}
 .res.ok{color:var(--ok)} .res.ok .d{background:var(--ok)}
 .res.bad{color:var(--rej)} .res.bad .d{background:var(--rej)}
-.res.mark{color:var(--warn)} .res.mark .d{background:var(--gold)}
 .empty-note{padding:22px;color:var(--muted);font-size:13.5px;text-align:center}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{font-weight:500;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
@@ -184,37 +178,11 @@ td.r,th.r{text-align:right}
 td img{width:36px;height:36px;border-radius:6px;object-fit:cover;display:block;background:#0C1420}
 .scroll{overflow:auto;max-height:560px}
 
-/* ---------- calibración ---------- */
-.refgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;padding:14px 22px 6px;min-height:96px}
-.ref{position:relative;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:#0C1420;animation:rise .3s ease both}
-.ref img{width:100%;height:100%;object-fit:cover;display:block}
-.ref .src{position:absolute;left:4px;bottom:4px;font-size:9.5px;color:#fff;background:rgba(0,0,0,.5);padding:1px 5px;border-radius:4px}
-.ref button{position:absolute;right:4px;top:4px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:20px;cursor:pointer;padding:0}
-.ref-empty{grid-column:1/-1;display:grid;place-items:center;color:var(--faint);font-size:13px;border:1.5px dashed var(--line2);border-radius:10px;min-height:86px;text-align:center;padding:10px}
+/* ---------- cámaras y modelo ---------- */
 .refbar{display:flex;gap:8px;flex-wrap:wrap;padding:8px 22px 20px;align-items:center}
-.refbar .count{margin-left:auto;font-size:13px;color:var(--muted)}
 .minicam{position:relative;background:#0C1420;border-radius:12px;overflow:hidden;aspect-ratio:16/9;margin:14px 22px 0}
 .minicam canvas{width:100%;height:100%;display:block}
-.checklist{display:grid;gap:9px;padding:16px 22px 20px}
-.checklist div{display:flex;gap:10px;align-items:center;font-size:13.5px}
-.checklist .ic{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:12px;font-weight:700}
-.checklist .y{background:var(--ok-bg);color:var(--ok)} .checklist .n{background:#EEF1F6;color:var(--faint)} .checklist .w{background:var(--gold-bg);color:var(--gold-2)}
 
-/* ---------- frente y reverso ---------- */
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 22px 6px}
-.side-res{display:grid;gap:8px}
-.side-res .ph{position:relative;background:#0C1420;border-radius:11px;overflow:hidden;aspect-ratio:4/3}
-.side-res .ph canvas{width:100%;height:100%;display:block}
-.side-res .ph .cap{position:absolute;left:9px;bottom:8px;font-size:11px;color:#E6ECF3;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:6px}
-.side-res .ph .frame{position:absolute;inset:0;border:3px solid transparent;border-radius:11px}
-.side-res.ok .frame{border-color:var(--ok)} .side-res.bad .frame{border-color:var(--rej)}
-.side-res .lab{display:flex;justify-content:space-between;align-items:center;font-size:13px}
-.side-res .why{font-size:12px;color:var(--muted);min-height:2.6em}
-.verdict{margin:12px 22px 20px;padding:14px 18px;border-radius:12px;display:flex;align-items:center;gap:14px}
-.verdict .w{font-family:var(--serif);font-size:24px;font-weight:600;white-space:nowrap}
-.verdict.ok{background:var(--ok-bg);border:1px solid #C6E3D2} .verdict.ok .w{color:var(--ok-ink)}
-.verdict.bad{background:var(--rej-bg);border:1px solid #F1CFCF} .verdict.bad .w{color:var(--rej-ink)}
-.verdict p{font-size:13.5px;color:var(--muted)}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 22px 6px}
 .tile{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .tile .v{font-size:26px;font-weight:600;letter-spacing:-.02em}
@@ -271,25 +239,7 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
 .al-racha{background:var(--gold-bg);border:1px solid var(--gold-soft);color:#5E440A;border-radius:12px;padding:12px 14px;font-weight:600;font-size:16px!important;margin:14px 0!important}
 .al-box .btn{margin-top:14px}
 
-/* ---------- guía de calibración ---------- */
-.aviso-encuadre{margin:0}
-.pasos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px 22px 20px}
-.paso{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}
-.paso:hover{border-color:#B9C2CF}
-.paso.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
-.paso .pt{font-size:12.5px;font-weight:500;line-height:1.3}
-.paso .ps{font-size:11px;color:var(--muted)}
-.paso .ps.ok{color:var(--ok)}
-.paso svg{width:100%;height:64px}
-.paso .mini{display:flex;gap:3px;flex-wrap:wrap}
-.paso .mini img{width:26px;height:26px;border-radius:4px;object-fit:cover}
-.guia{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 22px 6px;align-items:center}
-.guia svg{width:150px;height:150px}
-.guia h3{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15;margin-bottom:6px}
-.guia p{color:var(--muted);font-size:13.5px}
 .ahora{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 22px 4px;font-size:13px}
-.refs-paso{display:flex;gap:8px;flex-wrap:wrap;padding:6px 22px 0}
-.refs-paso .ref{width:74px}
 
 /* ---------- capacidad ---------- */
 .estres-cams{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 22px 0}
@@ -301,8 +251,6 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
 .ajustes{display:grid;gap:16px;padding:16px 22px 20px}
 .lista-ok{display:grid;gap:8px;padding:16px 22px 20px;font-size:13.5px}
 .lista-ok li{margin-left:18px}
-.sidelink{background:none;border:0;color:#8A99AD;font-size:12.5px;cursor:pointer;padding:0 12px;text-align:left}
-.sidelink:hover{color:#fff}
 
 @media (max-width:1180px){
   .cols,.cols-2{grid-template-columns:1fr}
@@ -325,7 +273,6 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
 }
 @media (max-width:860px){
   .estres-cams{grid-template-columns:1fr}
-  .guia{grid-template-columns:1fr}
   .feed .row.b{grid-template-columns:52px 1fr auto}
   .feed .row.b .thumbs,.feed .row.b .ve2,.feed .row.b .why{display:none}
 }
@@ -339,7 +286,7 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
       <div class="sec">Operación</div>
       <nav class="nav">
         <button data-view="monitoreo" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Monitoreo en vivo</button>
-        <button data-view="calibracion"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Calibración<span class="badge" id="nav-cal" hidden>!</span></button>
+        <button data-view="calibracion"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Cámaras y modelo<span class="badge" id="nav-cal" hidden>!</span></button>
         <button data-view="ajustes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ajustes</button>
       </nav>
     </div>
@@ -350,9 +297,7 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
         <button data-view="capacidad"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 13l4-4"/><path d="M3.5 18a9 9 0 1 1 17 0"/></svg>Prueba de capacidad</button>
       </nav>
     </div>
-    <p class="mvp"><b>MVP 1 · Las 2 etiquetas.</b><br>Revisa que cada botella tenga su etiqueta frontal y su trasera, aunque pase girada. El tipo de etiqueta (SKU) y el color vienen después.</p>
-    <button class="sidelink" data-view="dual">Prueba sin cámara (fotos)</button>
-    <a class="mvp to-sim" href="index.html">← Simulador y demo</a>
+    <p class="mvp"><b>Revisión de las 2 etiquetas.</b><br>Cada botella tiene que llevar su etiqueta frontal y su trasera, aunque pase girada.</p>
     <div class="side-foot"><div class="avatar">O</div><div class="who">Operador<span>Línea de envasado</span></div></div>
   </aside>
 
@@ -360,9 +305,8 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
     <header class="top">
       <div class="prod"><div class="lbl">Producto en línea</div><input id="producto" aria-label="Producto en línea" value="Reservado Sauvignon Blanc · Pedro Jiménez"></div>
       <span class="live" id="live"><span class="pulse"></span><span id="live-t">Detenido</span></span>
-      <span class="chip" id="chip-cal"><span class="d"></span><span id="chip-cal-t">Sin calibrar</span></span>
+      <span class="chip" id="chip-cal"><span class="d"></span><span id="chip-cal-t">Cargando el modelo…</span></span>
       <span class="chip" id="chip-resp" title="Respaldo del registro y de las fotos de rechazo en la carpeta datos/"><span class="d"></span><span id="chip-resp-t">Respaldo…</span></span>
-      <button class="toggle" id="sombra" aria-pressed="true" title="En modo sombra el sistema marca, pero no expulsa">Modo sombra <span class="sw"></span></button>
     </header>
 
     <!-- ===================== MONITOREO ===================== -->
@@ -417,7 +361,7 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
           <button class="btn primary" id="btn-reg">Registrar botella <span class="k">Espacio</span></button>
         </div>
         <div id="val-panel" class="val-panel" hidden>
-          <div class="val-head"><b>Validación con operario</b><span class="hint">Pitido por cada rechazo del sistema · tecla R cuando el operario saca una botella</span><span class="grow"></span>
+          <div class="val-head"><b>Prueba de validación con operario</b><span class="hint">Pitido por cada rechazo del sistema · tecla R cuando el operario saca una botella</span><span class="grow"></span>
             <button class="btn gold" id="val-retiro">Operario sacó una botella <span class="k">R</span></button>
             <button class="btn sm" id="val-csv">Descargar comparación (CSV)</button>
             <button class="btn sm" id="val-reset">Empezar de nuevo</button></div>
@@ -426,7 +370,7 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
             <div class="tile"><div class="v" id="val-op">0</div><div class="l">Retiros del operario</div></div>
             <div class="tile ok"><div class="v" id="val-ok">0</div><div class="l">Coinciden</div></div>
             <div class="tile"><div class="v" id="val-solosis">0</div><div class="l">Solo el sistema</div></div>
-            <div class="tile bad"><div class="v" id="val-soloop">0</div><div class="l">Solo el operario (se le habría pasado al sistema)</div></div>
+            <div class="tile bad"><div class="v" id="val-soloop">0</div><div class="l">Solo el operario (al sistema se le habrían pasado)</div></div>
           </div>
         </div>
         <div class="alert warn aviso-sim" id="aviso-1cam" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span id="aviso-1cam-t"></span></div>
@@ -449,66 +393,33 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
       </div>
     </section>
 
-    <!-- ===================== CALIBRACIÓN ===================== -->
+    <!-- ===================== CÁMARAS Y MODELO ===================== -->
     <section class="view" id="v-calibracion" hidden>
       <div class="head">
-        <div><h1>Calibración</h1><p>Se calibra por <b>tipo de etiqueta</b>, no por cámara: el sistema aprende cómo se ven la etiqueta <b>frontal</b>, la <b>trasera</b> y el <b>vidrio sin etiqueta</b>, con la botella girada en varios ángulos. Así reconoce cada etiqueta aunque la botella pase girada y en cualquiera de las dos cámaras.</p></div>
+        <div><h1>Cámaras y modelo</h1><p>Aquí se deja cada cámara bien apuntada y se revisa que el modelo reconozca las dos etiquetas. Se hace al instalar las cámaras o si alguien las mueve.</p></div>
       </div>
-      <div class="alert ok aviso-encuadre solo-clasico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span><b>Misma posición y encuadre, solo cambia la etiqueta.</b> La cámara, la luz y el recuadro no se mueven entre una foto y otra. La botella va siempre en el mismo lugar, al centro del recuadro: lo único que cambia es qué etiqueta mira a la cámara y cuánto está girada.</span></div>
-
-      <div class="card detector-card">
-        <h2><span>Detector de etiquetas</span><span class="note" id="det-estado"></span></h2>
-        <div class="ajustes">
-        <div class="seg" id="seg-det" role="group" aria-label="Detector"><button data-det="clasico">Clásico (fotos de calibración)</button><button data-det="yolox">YOLOX (modelo entrenado)</button></div>
-        <p class="hint" id="det-txt" style="margin:0"></p>
-        <div id="det-yolox" class="ajustes" style="padding:0" hidden>
-          <div class="refbar">
-            <button class="btn" id="det-recargar">Volver a cargar frontend/modelos/etiquetas.onnx</button>
-            <span class="btn file">Cargar otro modelo (.onnx)<input type="file" id="det-archivo" accept=".onnx" aria-label="Cargar modelo"></span>
-          </div>
-          <label class="slider"><span class="row"><span>Aprobar si la probabilidad conjunta de cada etiqueta es al menos</span><b id="u-ok-v">90%</b></span><input type="range" id="u-ok" min="60" max="99" step="1" value="90"><small>Juntando las 2 cámaras: P = 1 − (1 − pA)(1 − pB). Más alto: más seguro contra multas, más botellas buenas a revisar.</small></label>
-          <label class="slider"><span class="row"><span>Bajo esto, la etiqueta falta (rechazo claro)</span><b id="u-rech-v">50%</b></span><input type="range" id="u-rech" min="10" max="80" step="5" value="50"><small>Entre los dos valores la botella se rechaza como <b>dudosa</b> y se guarda su foto para revisarla.</small></label>
+      <div class="cols">
+        <div class="card">
+          <h2>Vista de la cámara <select id="cal-est" aria-label="Cámara a revisar"></select></h2>
+          <div class="minicam"><canvas id="mini-cv" width="640" height="360"></canvas></div>
+          <div class="ahora"><span class="hint">Ahora ve:</span><span class="pill" id="ah-f">Frontal</span><span class="pill" id="ah-t">Trasera</span></div>
+          <p class="hint pad">Pon una botella al centro del recuadro y gírala una vuelta completa: en todo momento debería ver al menos una de las dos etiquetas. La caja dorada es la frontal y la azul, la trasera.</p>
         </div>
-        </div>
-      </div>
-
-      <div class="cols" id="cal-cols">
-        <div class="stack solo-clasico">
-          <div class="card solo-clasico">
-            <h2><span>Paso <span id="g-num">1</span> de <span id="g-tot">14</span></span><span class="note" id="g-clase"></span></h2>
-            <div class="guia"><div id="g-dib"></div><div><h3 id="g-tit"></h3><p id="g-txt"></p></div></div>
-            <div class="refs-paso" id="g-refs"></div>
-            <div class="refbar" style="padding-top:14px">
-              <button class="btn gold" id="g-cap">Capturar <span class="k">Espacio</span></button>
-              <span class="btn file">Cargar foto<input type="file" accept="image/*" multiple id="g-load"></span>
-              <button class="btn" id="g-ant">Anterior</button>
-              <button class="btn" id="g-sig">Siguiente</button>
-              <span class="count" id="g-cnt"></span>
-            </div>
-          </div>
-          <div class="card solo-clasico">
-            <h2>Todos los pasos <span class="note">toca uno para ir a él</span></h2>
-            <div class="pasos" id="pasos"></div>
-          </div>
-        </div>
-
         <div class="stack">
           <div class="card">
-            <h2>Vista de la cámara <select id="cal-est" aria-label="Cámara para calibrar"></select></h2>
-            <div class="minicam"><canvas id="mini-cv" width="640" height="360"></canvas></div>
-            <div class="ahora" id="ahora"><span class="hint">Ahora ve:</span><span class="pill" id="ah-f">Frontal</span><span class="pill" id="ah-t">Trasera</span></div>
-            <p class="hint pad">Ajusta el recuadro para que la botella quede al centro y ocupe casi todo su ancho. Captura cada paso una o dos veces.</p>
+            <h2>Recuadro y disparo</h2>
+            <div class="ajustes">
+              <label class="slider"><span class="row"><span>Recuadro: ancho</span><b id="roiW-v">50%</b></span><input type="range" id="roiW" min="20" max="90" step="5" value="50"></label>
+              <label class="slider"><span class="row"><span>Recuadro: alto</span><b id="roiH-v">70%</b></span><input type="range" id="roiH" min="20" max="95" step="5" value="70"><small>La botella tiene que quedar dentro del recuadro, de la tapa a la base de la etiqueta.</small></label>
+              <label class="slider"><span class="row"><span>Sensibilidad del disparo</span><b id="sens-v">50</b></span><input type="range" id="sens" min="0" max="100" step="5" value="50"><small>Súbela si hay botellas que pasan y no se registran. Bájala si se registran botellas que no existen (sombras o reflejos).</small></label>
+            </div>
           </div>
           <div class="card">
-            <h2>Estado</h2>
-            <div class="checklist" id="checklist"></div>
-            <div class="pad" style="padding-top:0;display:grid;gap:16px">
-              <label class="slider"><span class="row"><span>Tolerancia</span><b id="tol-v">30%</b></span><input type="range" id="tol" min="0" max="100" step="5" value="30"><small>Más tolerancia: menos falsas alarmas, pero más riesgo de dejar pasar una botella sin etiqueta. Si hay duda, el sistema rechaza.</small></label>
-              <label class="slider"><span class="row"><span>Recuadro: ancho</span><b id="roiW-v">50%</b></span><input type="range" id="roiW" min="20" max="90" step="5" value="50"></label>
-              <label class="slider"><span class="row"><span>Recuadro: alto</span><b id="roiH-v">70%</b></span><input type="range" id="roiH" min="20" max="95" step="5" value="70"></label>
-              <label class="slider"><span class="row"><span>Ancho de la botella dentro del recuadro</span><b id="botella-v">80%</b></span><input type="range" id="botella" min="50" max="100" step="5" value="80"><small>Sirve para "desenrollar" la botella: la etiqueta que se ve de lado se aprieta hacia los bordes.</small></label>
-              <label class="slider"><span class="row"><span>Sensibilidad del disparo</span><b id="sens-v">50</b></span><input type="range" id="sens" min="0" max="100" step="5" value="50"><small>Más sensibilidad: detecta botellas que contrastan poco con el fondo, pero también cuenta sombras y reflejos.</small></label>
-              <div><button class="btn" id="btn-borrar-cal">Borrar toda la calibración</button></div>
+            <h2><span>Modelo de etiquetas</span><span class="note" id="det-estado"></span></h2>
+            <div class="ajustes">
+              <p class="hint" id="det-txt"></p>
+              <div><button class="btn" id="det-recargar">Volver a cargar el modelo</button></div>
+              <label class="slider"><span class="row"><span>Exigencia para aprobar</span><b id="u-ok-v">85%</b></span><input type="range" id="u-ok" min="60" max="99" step="1" value="85"><small>Seguridad mínima, juntando las dos cámaras, de que cada etiqueta está. Más alto: más difícil que pase una botella sin etiqueta, pero más botellas buenas rechazadas.</small></label>
             </div>
           </div>
         </div>
@@ -517,47 +428,43 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
 
     <!-- ===================== AJUSTES ===================== -->
     <section class="view" id="v-ajustes" hidden>
-      <div class="head"><div><h1>Ajustes</h1><p>La fuente de cada cámara se elige arriba de su imagen, en Monitoreo en vivo, y queda recordada. Aquí se ajusta cómo se juntan las dos vistas, las alertas y la simulación.</p></div></div>
+      <div class="head"><div><h1>Ajustes</h1><p>La fuente de cada cámara se elige arriba de su imagen, en Monitoreo en vivo, y queda recordada.</p></div></div>
       <div class="cols-2">
         <div class="stack">
           <div class="card">
-            <h2>Juntar las 2 cámaras</h2>
-            <div class="ajustes">
-              <p class="hint">La misma botella llega a cada cámara con un pequeño desfase. Las lecturas se emparejan por orden de llegada: la de la cámara B se une con la de la A más antigua que esté dentro de la ventana. Si una cámara no vio la botella, queda <b>No revisada</b> y cuenta como rechazo.</p>
-              <label class="slider"><span class="row"><span>Desfase esperado (B llega después de A)</span><b id="desfase-v">100 ms</b></span><input type="range" id="desfase" min="0" max="300" step="5" value="100"></label>
-              <label class="slider"><span class="row"><span>Ventana de tolerancia</span><b id="ventana-v">150 ms</b></span><input type="range" id="ventana" min="40" max="300" step="10" value="150"><small>Tiene que ser menor que el tiempo entre botellas (360 ms a 10.000 por hora), o se pueden cruzar.</small></label>
-            </div>
-          </div>
-          <div class="card">
             <h2>Alerta para el operador</h2>
             <div class="ajustes">
+              <p class="hint">Cuando una botella sale mal, la pantalla se pone roja y suena hasta que alguien aprieta Enter. Si una cámara queda tapada, a oscuras o desconectada por más de 2 segundos aparece <b>SIN VISIÓN</b> y las botellas de ese rato cuentan como no revisadas.</p>
               <button class="toggle" id="sonido" aria-pressed="true">Sonido en la alerta <span class="sw"></span></button>
-              <button class="toggle" id="validacion" aria-pressed="false">Modo validación con operario <span class="sw"></span></button>
-              <small class="hint" style="margin-top:-8px">Para probar en paralelo con un operario en la línea: un pitido corto por cada botella rechazada, sin ventana que detenga el trabajo. En Monitoreo, la tecla <b>R</b> marca cada botella que el operario saca, y se comparan las dos decisiones.</small>
-              <label class="slider"><span class="row"><span>Emparejar un retiro del operario con un rechazo del sistema si están a menos de</span><b id="valv-v">10 s</b></span><input type="range" id="valv" min="2" max="30" step="1" value="10"><small>Depende de cuánto demora la botella en llegar desde las cámaras hasta el operario.</small></label>
               <label class="slider"><span class="row"><span>Avisar "revisar etiquetadora" con</span><b id="racha-v">3 rechazos seguidos</b></span><input type="range" id="racha" min="2" max="10" step="1" value="3"></label>
               <div><button class="btn" id="probar-alerta">Probar la alerta</button></div>
             </div>
           </div>
           <div class="card">
-            <h2>Cámara sin visión</h2>
+            <h2>Prueba de validación con operario</h2>
             <div class="ajustes">
-              <p class="hint">Si una cámara queda tapada, a oscuras, encandilada, congelada, desenfocada, movida de su lugar o desconectada, las botellas pasarían sin revisar. Cuando eso dura más de 2 segundos aparece la alerta roja <b>SIN VISIÓN</b>, queda anotado en el registro de eventos y las botellas de ese rato cuentan como <b>No revisadas</b>.</p>
-              <p class="hint">Para probarlo con una cámara real, tápala con la mano unos segundos. Con las dos cámaras simuladas, usa esto:</p>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-                <select id="falla-est" aria-label="Cámara para la prueba"><option value="A">Cámara A</option><option value="B">Cámara B</option></select>
-                <select id="falla-tipo" aria-label="Falla para la prueba"><option value="tapada">Tapada</option><option value="quemada">Encandilada</option><option value="congelada">Congelada</option><option value="borrosa">Desenfocada</option><option value="desconectada">Desconectada</option></select>
-                <button class="btn" id="falla-probar">Simular 8 segundos</button>
-              </div>
+              <p class="hint">Sirve para medir el sistema en la línea antes de confiar en él. El operario trabaja como siempre y el sistema decide en paralelo. En vez de la pantalla roja, suena un pitido corto por cada botella rechazada. Cada vez que el operario saca una botella se aprieta la tecla <b>R</b> en Monitoreo, y al final se comparan las dos decisiones.</p>
+              <button class="toggle" id="validacion" aria-pressed="false">Activar la prueba de validación <span class="sw"></span></button>
+              <label class="slider"><span class="row"><span>Tiempo máximo entre el rechazo del sistema y el retiro del operario</span><b id="valv-v">10 s</b></span><input type="range" id="valv" min="2" max="30" step="1" value="10"><small>Depende de cuánto demora la botella en llegar desde las cámaras hasta el operario.</small></label>
             </div>
           </div>
+          <div class="card">
+            <h2>Juntar las 2 cámaras</h2>
+            <div class="ajustes">
+              <p class="hint">Cada botella pasa por las dos cámaras y sus lecturas se juntan. Si las cámaras están una frente a la otra, el desfase es 0. Si una cámara no vio la botella, queda <b>No revisada</b> y cuenta como rechazo.</p>
+              <label class="slider"><span class="row"><span>Desfase (la cámara B ve la botella después de la A)</span><b id="desfase-v">0 ms</b></span><input type="range" id="desfase" min="0" max="300" step="5" value="0"></label>
+              <label class="slider"><span class="row"><span>Margen para juntar las lecturas</span><b id="ventana-v">150 ms</b></span><input type="range" id="ventana" min="40" max="300" step="10" value="150"><small>Tiene que ser menor que el tiempo entre botellas (360 ms a 10.000 por hora).</small></label>
+            </div>
+          </div>
+        </div>
+        <div class="stack">
           <div class="card">
             <h2>Ajustes de cámara</h2>
             <ul class="lista-ok">
               <li><b>Exposición corta</b> (1/1000 s o menos): la botella va rápido y una exposición larga la deja movida.</li>
-              <li><b>Buena luz</b>, pareja y fija: con exposición corta hace falta más luz. Evita reflejos directos sobre la etiqueta.</li>
-              <li><b>720p</b> (1280 × 720) a 30 cuadros por segundo: alcanza para la etiqueta y no satura el USB.</li>
-              <li><b>Cada cámara en un puerto USB distinto</b>, idealmente de otro controlador. Dos cámaras en el mismo hub pierden cuadros.</li>
+              <li><b>Buena luz</b>, pareja y fija. Evita reflejos directos sobre la etiqueta.</li>
+              <li><b>720p</b> (1280 × 720) a 30 cuadros por segundo.</li>
+              <li><b>Cada cámara en un puerto USB distinto.</b> Dos cámaras en el mismo hub pierden cuadros.</li>
             </ul>
             <div class="pad" style="padding-top:0;display:grid;gap:10px">
               <button class="toggle" id="expo" aria-pressed="false">Pedir exposición corta a las cámaras <span class="sw"></span></button>
@@ -565,20 +472,20 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
               <p class="hint" id="camaras-t"></p>
             </div>
           </div>
-        </div>
-        <div class="stack">
           <div class="card">
-            <h2>Simulación <span class="note">mientras haya una sola cámara</span></h2>
+            <h2>Simulación</h2>
             <div class="ajustes">
-              <p class="hint">La cámara simulada ve la botella girada al azar (0 a 360°). Si las dos son simuladas, la A ve el ángulo θ y la B, θ + 180°. Las fallas vienen en rachas, como cuando se acaba un rollo. Cada botella simulada guarda la verdad, para medir aciertos.</p>
-              <label class="slider"><span class="row"><span>Botellas por hora (las dos simuladas)</span><b id="sim-porHora-v">10.000</b></span><input type="range" id="sim-porHora" min="1000" max="12000" step="500" value="10000"></label>
-              <label class="slider"><span class="row"><span>Racha de fallas: probabilidad de que empiece</span><b id="sim-pRacha-v">1,0%</b></span><input type="range" id="sim-pRacha" min="0" max="5" step="0.5" value="1"><small>Por botella. Durante la racha, casi todas las botellas tienen la misma falla (por ejemplo, sin trasera).</small></label>
-              <label class="slider"><span class="row"><span>Largo promedio de la racha</span><b id="sim-largo-v">8 botellas</b></span><input type="range" id="sim-largo" min="2" max="30" step="1" value="8"></label>
-              <label class="slider"><span class="row"><span>Fallas sueltas</span><b id="sim-pSuelta-v">2,0%</b></span><input type="range" id="sim-pSuelta" min="0" max="10" step="0.5" value="2"></label>
-              <label class="slider"><span class="row"><span>Fallas: sin etiqueta / corrida / a medio pegar</span><b id="sim-mezcla-v">60 / 25 / 15</b></span><input type="range" id="sim-mezcla" min="0" max="100" step="5" value="60"><small>Porcentaje de fallas que son "sin etiqueta"; el resto se reparte entre corrida y a medio pegar.</small></label>
-              <label class="slider"><span class="row"><span>Variación de luz</span><b id="sim-luz-v">±20%</b></span><input type="range" id="sim-luz" min="0" max="40" step="5" value="20"></label>
-              <label class="slider"><span class="row"><span>Fotos movidas</span><b id="sim-movida-v">10%</b></span><input type="range" id="sim-movida" min="0" max="50" step="5" value="10"></label>
+              <p class="hint">Para mostrar el sistema sin cámaras: elige <b>Simulada</b> en las dos cámaras de Monitoreo. La línea simulada sabe qué botellas vienen malas, así que muestra cuántas detectó.</p>
+              <label class="slider"><span class="row"><span>Botellas por hora</span><b id="sim-porHora-v">10.000</b></span><input type="range" id="sim-porHora" min="1000" max="12000" step="500" value="10000"></label>
+              <label class="slider"><span class="row"><span>Botellas malas sueltas</span><b id="sim-pSuelta-v">2,0%</b></span><input type="range" id="sim-pSuelta" min="0" max="10" step="0.5" value="2"></label>
+              <label class="slider"><span class="row"><span>Probabilidad de una racha de botellas malas</span><b id="sim-pRacha-v">1,0%</b></span><input type="range" id="sim-pRacha" min="0" max="5" step="0.5" value="1"><small>Como cuando se acaba el rollo de etiquetas: varias botellas seguidas con la misma falla.</small></label>
               <div><button class="btn primary" id="sim-aplicar">Aplicar y reiniciar la simulación</button></div>
+              <p class="hint" style="margin-top:6px">Simular una cámara sin visión por 8 segundos:</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <select id="falla-est" aria-label="Cámara para la prueba"><option value="A">Cámara A</option><option value="B">Cámara B</option></select>
+                <select id="falla-tipo" aria-label="Falla para la prueba"><option value="tapada">Tapada</option><option value="quemada">Encandilada</option><option value="congelada">Congelada</option><option value="borrosa">Desenfocada</option><option value="desconectada">Desconectada</option></select>
+                <button class="btn" id="falla-probar">Simular</button>
+              </div>
             </div>
           </div>
         </div>
@@ -644,60 +551,6 @@ td a.foto{font-size:12px;color:var(--navy, #13233A);text-decoration:underline}
       <div class="card"><div class="scroll" id="reg"></div></div>
     </section>
 
-    <!-- ===================== PRUEBA SIN CÁMARA (FOTOS) ===================== -->
-    <section class="view" id="v-dual" hidden>
-      <div class="head">
-        <div><h1>Prueba sin cámara (fotos)</h1><p>Prueba de escritorio con fotos, sin cámara ni línea. Usa el método antiguo (una foto por lado, sin giro) y su propia calibración: no cambia la calibración ni el registro del monitoreo. Una botella pasa solo si tiene <b>las dos</b> etiquetas.</p></div>
-      </div>
-
-      <div class="card">
-        <h2>1 · Cargar fotos <span class="note" id="d-estado">Sin fotos</span></h2>
-        <div class="form-row">
-          <label>Fotos del frente (mínimo 4)<span class="btn file">Elegir fotos del frente<input type="file" id="d-frente" accept="image/*" multiple></span></label>
-          <label>Fotos del reverso (mínimo 4)<span class="btn file">Elegir fotos del reverso<input type="file" id="d-reverso" accept="image/*" multiple></span></label>
-        </div>
-        <div class="pad" style="padding-top:12px">
-          <div class="alert warn" id="d-heic" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Algunas fotos son <b>HEIC</b> (iPhone) y el navegador no las puede leer. Conviértelas a JPG con <code>python scripts/convertir_heic.py CARPETA</code> y vuelve a cargarlas.</span></div>
-          <p class="hint" id="d-hint">De cada lado se usan unas fotos para calibrar y el resto para probar. Las botellas <b>sin etiqueta son simuladas</b> (vidrio liso o con reflejos), porque todavía no hay fotos reales de botellas sin etiqueta.</p>
-        </div>
-      </div>
-
-      <div class="cols-2">
-        <div class="card">
-          <h2>2 · Probar una botella</h2>
-          <div class="form-row">
-            <label>Frente<select id="d-sel-f"><option value="con">Con etiqueta (foto real)</option><option value="sin">Sin etiqueta (simulada)</option></select></label>
-            <label>Reverso<select id="d-sel-r"><option value="con">Con etiqueta (foto real)</option><option value="sin">Sin etiqueta (simulada)</option></select></label>
-          </div>
-          <div class="refbar" style="padding-top:14px"><button class="btn primary" id="d-probar" disabled>Validar botella</button></div>
-          <div id="d-uno" hidden>
-            <div class="pair">
-              <div class="side-res" id="d-res-f"><div class="lab"><b>Frente</b><span class="res" id="d-lab-f"></span></div><div class="ph"><canvas width="320" height="240"></canvas><span class="cap">Frente</span><div class="frame"></div></div><div class="why"></div></div>
-              <div class="side-res" id="d-res-r"><div class="lab"><b>Reverso</b><span class="res" id="d-lab-r"></span></div><div class="ph"><canvas width="320" height="240"></canvas><span class="cap">Reverso</span><div class="frame"></div></div><div class="why"></div></div>
-            </div>
-            <div class="verdict" id="d-verdict"><div class="w" id="d-vw"></div><p id="d-vp"></p></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>3 · Lote de prueba</h2>
-          <div class="form-row">
-            <label class="slider"><span class="row"><span>Botellas</span><b id="d-n-v">200</b></span><input type="range" id="d-n" min="50" max="1000" step="50" value="200"></label>
-            <label class="slider"><span class="row"><span>Lados sin etiqueta</span><b id="d-p-v">10%</b></span><input type="range" id="d-p" min="1" max="40" step="1" value="10"></label>
-          </div>
-          <div class="refbar" style="padding-top:14px"><button class="btn primary" id="d-lote" disabled>Correr lote</button><span class="hint" id="d-lote-t"></span></div>
-          <div id="d-lote-res" hidden>
-            <div class="tiles">
-              <div class="tile gold"><div class="v" id="t-falt">0</div><div class="l">Botellas con alguna etiqueta faltante</div></div>
-              <div class="tile ok"><div class="v" id="t-det">0</div><div class="l">Faltantes detectadas</div></div>
-              <div class="tile bad"><div class="v" id="t-esc">0</div><div class="l">Faltantes que pasaron (multa)</div></div>
-              <div class="tile"><div class="v" id="t-fr">0</div><div class="l">Buenas rechazadas por error</div></div>
-            </div>
-            <p class="hint pad" id="t-txt"></p>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 </div>
 
@@ -739,9 +592,9 @@ const MS_CUADRO = 1000 / 30;
 
 /* ---------- configuración (recordada en qa-cfg) ---------- */
 const BASE_CFG = {
-  tol: 30, roiW: 50, roiH: 70, botella: 80, sombra: true, producto: null, auto: true, sens: 50,
-  desfase: 100, ventana: 150, racha: 3, sonido: true, expo: false,
-  detector: "yolox", umbralOk: 85, umbralRechazo: 50, validacion: false, valVentana: 10,
+  roiW: 50, roiH: 70, producto: null, auto: true, sens: 50,
+  desfase: 0, ventana: 150, racha: 3, sonido: true, expo: false,
+  umbralOk: 85, validacion: false, valVentana: 10,
   sim: { porHora: 10000, pRacha: 1, largo: 8, pSuelta: 2, mezcla: 60, luz: 20, movida: 10 },
   fuentes: { A: { tipo: "camara", deviceId: null }, B: { tipo: "simulada" } },
 };
@@ -749,102 +602,62 @@ const guardado = leer("qa-cfg", {});
 const cfg = { ...BASE_CFG, ...guardado, sim: { ...BASE_CFG.sim, ...(guardado.sim || {}) }, fuentes: { ...BASE_CFG.fuentes, ...(guardado.fuentes || {}) } };
 for (const e of EST) if (cfg.fuentes[e].tipo === "video") cfg.fuentes[e] = { tipo: e === "A" ? "camara" : "simulada" };   // un video no se puede reabrir solo
 const guardarCfg = () => guardar("qa-cfg", cfg);
+const TOL_SIM = 30;            // tolerancia del detector de la cámara simulada (solo simulación y prueba de capacidad)
+const UMBRAL_RECHAZO = 0.5;    // bajo esto la etiqueta falta; entre esto y la exigencia, la botella se rechaza como dudosa
 
 /* ---------- estado ---------- */
 const S = {
-  vista: "monitoreo", est: {}, refs: [], calReal: null, errorCal: "", yolox: null, yoloxError: "", yoloxInfo: "", pendientes: new Map(), texSim: Simulacion.texturas(), calSim: null,
+  vista: "monitoreo", est: {}, yolox: null, yoloxError: "", yoloxInfo: "", pendientes: new Map(), texSim: Simulacion.texturas(), calSim: null,
   emp: null, vig: null, escena: null, t0Escena: 0, lineaSim: null, modo: "",
   sesion: { n: 0, ok: 0, rech: 0, nr: 0 }, verdad: { falt: 0, det: 0, esc: 0, buenas: 0, fr: 0, def: 0, defRech: 0 },
-  reg: leer("qa-reg2", []), nextId: 1, paso: 0, calEst: "A", estres: null, alerta: null,
+  reg: leer("qa-reg2", []), nextId: 1, calEst: "A", estres: null, alerta: null,
 };
 S.nextId = S.reg.reduce((m, e) => Math.max(m, e.n || 0), 0) + 1;
 S.eventos = leer("qa-eventos", []);   // cámara sin visión, recuperada, avisos: los 300 más nuevos
 S.fallaSim = null;                    // prueba del vigilante con cámaras simuladas: { est, tipo, hasta }
-S.calSim = Motor.calibrarTipos(Simulacion.referencias(S.texSim));   // la cámara simulada trae su propia calibración
+S.calSim = Motor.calibrarTipos(Simulacion.referencias(S.texSim));   // la cámara simulada usa un detector simple propio (motor.js)
 const ROI_SIM = { x: 80, y: 36, w: 160, h: 168 };                    // recuadro de la cámara simulada (320 x 240), el mismo de las pruebas
 const ANCHO_DISP = 160;
 
-/* ---------- referencias de calibración (qa-tipos) ---------- */
-const aB64 = u8 => { let s = ""; for (let i = 0; i < u8.length; i += 4096) s += String.fromCharCode.apply(null, u8.subarray(i, i + 4096)); return btoa(s); };
-const deB64 = s => Uint8ClampedArray.from(atob(s), c => c.charCodeAt(0));
-S.refs = leer("qa-tipos", []).map(r => ({ ...r, gris: deB64(r.gris) }));
-function guardarRefs() {
-  if (!guardar("qa-tipos", S.refs.map(r => ({ ...r, gris: aB64(r.gris) }))))
-    alerta("No se pudo guardar la calibración en este navegador (poco espacio). Seguirá funcionando hasta que cierres la página.");
-}
-function recalibrar() {
-  try { S.calReal = Motor.calibrarTipos(S.refs, { botella: cfg.botella / 100 }); S.errorCal = ""; }
-  catch (e) { S.calReal = null; S.errorCal = e.message; }
-}
-recalibrar();
-
-/* ---------- detector de etiquetas: clásico (fotos de calibración) o YOLOX (modelo entrenado) ---------- */
-const usaYolox = () => cfg.detector === "yolox";
-/** ¿Las cámaras reales ya pueden revisar? Clásico: falta calibrar. YOLOX: falta cargar el modelo. */
-const listoReal = () => usaYolox() ? !!S.yolox : !!S.calReal;
-const textoSinDetector = () => usaYolox() ? (S.yoloxError || "Cargando el modelo YOLOX…") : "Falta calibrar: ve a Calibración.";
-const umbralesFusion = () => ({ ok: cfg.umbralOk / 100, rechazo: cfg.umbralRechazo / 100 });
-/** Revisa una imagen (o el recuadro de un video). Siempre devuelve una promesa, con el detector que esté elegido. */
-function detectarReal(fuente, roi) {
-  if (usaYolox()) return S.yolox.detectar(fuente, roi);
-  return Promise.resolve(Motor.detectar(Motor.grisDe(fuente, roi), S.calReal, cfg.tol));
-}
-async function cargarYolox(origen) {
+/* ---------- detector de etiquetas: modelo YOLOX (frontend/modelos/etiquetas.onnx) ---------- */
+const listoReal = () => !!S.yolox;
+const textoSinDetector = () => S.yoloxError || "Cargando el modelo de etiquetas…";
+const umbralesFusion = () => ({ ok: cfg.umbralOk / 100, rechazo: Math.min(UMBRAL_RECHAZO, cfg.umbralOk / 100 - 0.05) });
+/** Revisa una imagen (o el recuadro de un video). Devuelve una promesa. */
+const detectarReal = (fuente, roi) => S.yolox.detectar(fuente, roi);
+async function cargarYolox() {
   S.yolox = null; S.yoloxError = ""; pintarDetector();
   try {
-    S.yolox = await Yolox.cargar(origen);
-    S.yoloxInfo = S.yolox.backend === "servidor"
-      ? "frontend/modelos/etiquetas.onnx · corre en Python en el servidor local (rápido)"
-      : `${origen instanceof ArrayBuffer ? "Modelo cargado a mano" : "frontend/modelos/etiquetas.onnx"} · corre en el navegador · entrada ${S.yolox.tam} px · ${S.yolox.nClases} clases`;
+    S.yolox = await Yolox.cargar();
+    S.yoloxInfo = S.yolox.backend === "servidor" ? "Corre en Python, en el servidor local (rápido)." : "Corre en el navegador (más lento: abre la página con scripts/servidor.py para que corra en Python).";
   } catch (e) { S.yoloxError = e.message; }
   pintarDetector(); pintarChip(); pintarEstado();
 }
-if (usaYolox()) cargarYolox();
+cargarYolox();
 
 function pintarDetector() {
-  if (!$("seg-det")) return;
-  document.querySelectorAll("#seg-det button").forEach(b => b.classList.toggle("on", b.dataset.det === cfg.detector));
-  $("det-yolox").hidden = !usaYolox();
   $("u-ok").value = cfg.umbralOk; $("u-ok-v").textContent = cfg.umbralOk + "%";
-  $("u-rech").value = cfg.umbralRechazo; $("u-rech-v").textContent = cfg.umbralRechazo + "%";
-  document.querySelectorAll(".solo-clasico").forEach(el => { el.hidden = usaYolox(); });
-  $("cal-cols").classList.toggle("una", usaYolox());   // sin los 14 pasos, la vista de la cámara ocupa todo el ancho
-  if (!usaYolox()) {
-    $("det-estado").textContent = S.calReal ? "calibrado" : "falta calibrar";
-    $("det-txt").innerHTML = "Compara la imagen con las fotos de los 14 pasos de abajo. Sirve para partir sin datos, pero falla con la botella girada (etiqueta en el borde).";
-  } else {
-    $("det-estado").textContent = S.yolox ? "modelo cargado" : S.yoloxError ? "sin modelo" : "cargando…";
-    $("det-txt").innerHTML = S.yolox
-      ? `${S.yoloxInfo}. <b>No necesita los 14 pasos:</b> ya aprendió con las fotos marcadas. Ajusta el recuadro a la botella y revisa con <b>Ahora ve</b> girándola una vuelta.`
-      : S.yoloxError ? `<b>${S.yoloxError}</b> Guía: docs/YOLOX_PASO_A_PASO.md.` : "Cargando el modelo…";
-  }
+  $("det-estado").textContent = S.yolox ? "cargado" : S.yoloxError ? "sin modelo" : "cargando…";
+  $("det-txt").innerHTML = S.yolox
+    ? `Archivo frontend/modelos/etiquetas.onnx. ${S.yoloxInfo} Si se entrena un modelo nuevo, reemplaza ese archivo y aprieta <b>Volver a cargar el modelo</b>.`
+    : S.yoloxError ? `<b>${S.yoloxError}</b> Guía: docs/YOLOX_PASO_A_PASO.md.` : "Cargando el modelo…";
 }
-document.querySelectorAll("#seg-det button").forEach(b => b.onclick = () => {
-  if (cfg.detector === b.dataset.det) return;
-  cfg.detector = b.dataset.det; guardarCfg();
-  if (usaYolox() && !S.yolox) cargarYolox(); else { pintarDetector(); pintarChip(); pintarEstado(); }
-});
 $("det-recargar").onclick = () => cargarYolox();
-$("det-archivo").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (f) cargarYolox(await f.arrayBuffer()); };
-for (const [id, k] of [["u-ok", "umbralOk"], ["u-rech", "umbralRechazo"]]) $(id).oninput = e => {
-  cfg[k] = +e.target.value;
-  if (cfg.umbralRechazo >= cfg.umbralOk) cfg.umbralRechazo = cfg.umbralOk - 5;
-  guardarCfg(); pintarDetector(); rearmarEmp();
-};
+$("u-ok").oninput = e => { cfg.umbralOk = +e.target.value; guardarCfg(); pintarDetector(); rearmarEmp(); };
 pintarDetector();
 
 /* ---------- vistas ---------- */
-const VISTAS = ["monitoreo", "calibracion", "ajustes", "capacidad", "registro", "dual"];
+const VISTAS = ["monitoreo", "calibracion", "ajustes", "capacidad", "registro"];
 function irA(v) {
   if (S.estres && v !== "capacidad") { alerta("Hay una prueba de capacidad corriendo. Detenla antes de salir."); return; }
   S.vista = v;
   for (const id of VISTAS) $("v-" + id).hidden = id !== v;
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   if (v === "monitoreo") {
-    for (const e of EST) S.est[e]?.disparo?.reiniciar?.();   // el recuadro pudo cambiar en Calibración
+    for (const e of EST) S.est[e]?.disparo?.reiniciar?.();   // el recuadro pudo cambiar en Cámaras y modelo
     if (S.escena) S.t0Escena = performance.now() - ((S.est.A?.k ?? -1) + 1) * MS_CUADRO;   // la línea simulada sigue donde quedó
   }
-  if (v === "calibracion") { pintarSelectCal(); pintarCal(); }
+  if (v === "calibracion") pintarSelectCal();
   if (v === "registro") { pintarRegistro(); pintarEventos(); pintarRespaldo(); }
   if (v === "ajustes") pintarCamarasInfo();
   window.scrollTo(0, 0);
@@ -1101,7 +914,7 @@ function pasoEscena(st, ts) {
   manejarSalud(st, conAtasco(st, st.salud.cuadro(g, ANCHO_DISP, g.length / ANCHO_DISP, tk, { libre: res.estado === "libre" }), res.atascada, tk), tk);
   if (res.guardar) st.mejor = { g: q.g, w: q.w, h: q.h, centro: q.centro };
   if (res.evento === "botella" && st.mejor) {
-    const m = st.mejor, vista = Motor.detectar(Motor.reducir(m.g, m.w, m.h, ROI_SIM), S.calSim, cfg.tol);
+    const m = st.mejor, vista = Motor.detectar(Motor.reducir(m.g, m.w, m.h, ROI_SIM), S.calSim, TOL_SIM);
     const b = S.escena.botella(m.centro);
     emitir(st, vista, tk, { thumb: miniGris(m.g, m.w, m.h, ROI_SIM), foto: fotoGris(m.g, m.w, m.h, ROI_SIM), fuente: "simulada", nitidez: res.razon, id: m.centro, verdad: b?.verdad, b });
   }
@@ -1158,7 +971,7 @@ function acompanar(idReal, t) {
   st.fuente.pintar(g, 320, 240);
   dibujar(st.cv, st.fuente.imagen, ROI_SIM, null, false);
   $("empty-" + e).hidden = true;
-  const vista = Motor.detectar(Motor.reducir(g, 320, 240, ROI_SIM), S.calSim, cfg.tol);
+  const vista = Motor.detectar(Motor.reducir(g, 320, 240, ROI_SIM), S.calSim, TOL_SIM);
   // llega con el desfase configurado: B después de A
   const tl = e === "B" ? t + cfg.desfase : t - cfg.desfase;
   emitir(st, vista, tl, { thumb: miniGris(g, 320, 240, ROI_SIM), foto: fotoGris(g, 320, 240, ROI_SIM), fuente: "simulada", simFalla: b.falla ? `${b.frontal !== "ok" ? "frontal " + b.frontal : "trasera " + b.trasera}` : null });
@@ -1292,7 +1105,7 @@ function conFalla(q, falla, st) {
 }
 $("falla-probar").onclick = () => {
   const e = $("falla-est").value, tipo = $("falla-tipo").value;
-  if (S.modo !== "escena") { alerta("La prueba simulada funciona con las dos cámaras en Simulada. Con una cámara real, tápala con la mano unos segundos."); return; }
+  if (S.modo !== "escena") { alerta("Esta prueba funciona con las dos cámaras en Simulada. Con una cámara real, basta con taparla con la mano unos segundos."); return; }
   S.fallaSim = { est: e, tipo, hasta: ((S.est.A?.k ?? -1) + 1) * MS_CUADRO + 8000 };   // 8 s del reloj de la línea simulada
   if (!S.simCorriendo) $("btn-sim").click();
   irA("monitoreo");
@@ -1399,7 +1212,7 @@ function registrarBotella(b) {
   const ciegas = EST.filter(e => b.extra[e]?.ciega);
   if (ciegas.length) b.motivo = `La cámara ${ciegas.join(" y ")} estaba sin visión (${b.extra[ciegas[0]].ciega.replace(/\.$/, "")}): no se puede asegurar que tenga sus etiquetas.`;
   const ev = {
-    n: S.nextId++, t: Date.now(), producto: $("producto").value, final: b.final, faltan: b.faltan, sinVer: b.sinVer, motivo: b.motivo, sombra: cfg.sombra,
+    n: S.nextId++, t: Date.now(), producto: $("producto").value, final: b.final, faltan: b.faltan, sinVer: b.sinVer, motivo: b.motivo,
     A: resumen(b.lecturas.A, b.extra.A), B: S.modo === "una" ? null : resumen(b.lecturas.B, b.extra.B), modo: S.modo,
     verdad: verdad ? verdad.clase : null, simFalla: b.extra.A?.simFalla || b.extra.B?.simFalla || null,
   };
@@ -1433,17 +1246,17 @@ function guardarRegistro() {
 
 const textoFinal = ev => ev.final === "OK" ? '<span class="res ok"><span class="d"></span>OK · las 2</span>'
   : ev.final === "NO_REVISADA" ? '<span class="res nr"><span class="d"></span>No revisada</span>'
-  : ev.sombra ? `<span class="res mark"><span class="d"></span>Marcada · ${faltaTxt(ev)}</span>` : `<span class="res bad"><span class="d"></span>Rechazo · ${faltaTxt(ev)}</span>`;
+  : `<span class="res bad"><span class="d"></span>Rechazo · ${faltaTxt(ev)}</span>`;
 const faltaTxt = ev => ev.faltan?.length === 2 ? "sin etiquetas" : ev.faltan?.length ? "sin " + ev.faltan[0] : "";
 const veTxt = v => !v ? "no la vio" : v.ve === "ambas" ? "frontal y trasera" : v.ve === "ninguna" ? "ninguna" : v.ve;
 const veChips = v => !v ? '<span>no la vio</span>' : `<span class="${v.ve === "frontal" || v.ve === "ambas" ? "si" : ""}">F</span><span class="${v.ve === "trasera" || v.ve === "ambas" ? "si" : ""}">T</span>`;
 
 function pintarEstado() {
   const hero = $("hero"), set = (cls, ic, st, sub) => { hero.className = "card status " + cls; $("hero-ring").innerHTML = ICON[ic]; $("hero-st").textContent = st; $("hero-sub").textContent = sub; };
-  const ev = S.ultimaBotella, faltaCal = EST.some(esReal) && !listoReal();
+  const ev = S.ultimaBotella, faltaModelo = EST.some(esReal) && !listoReal();
   const ciegas = EST.filter(e => S.est[e]?.sv?.nivel === "ciega");
   if (ciegas.length) set("bad", "bad", `Cámara ${ciegas.join(" y ")} sin visión`, S.est[ciegas[0]].sv.texto + " Las botellas que pasen ahora no se revisan.");
-  else if (faltaCal) set("wait", "wait", usaYolox() ? "Falta el modelo YOLOX" : "Falta calibrar", usaYolox() ? textoSinDetector() : "Ve a Calibración y sigue los pasos con la botella girada. " + (S.errorCal || ""));
+  else if (faltaModelo) set("wait", "wait", S.yoloxError ? "Falta el modelo de etiquetas" : "Cargando el modelo…", textoSinDetector());
   else if (!ev) set("wait", "wait", "Esperando botella", S.modo === "escena" ? (S.simCorriendo ? "Línea simulada en marcha." : "Las dos cámaras son simuladas: aprieta Comenzar simulación.") : "Cuando una botella cruce la franja dorada se revisa y se registra sola.");
   else if (ev.final === "OK") set("ok", "ok", `${tag(ev.n)} · tiene sus 2 etiquetas`, ev.motivo);
   else if (ev.final === "NO_REVISADA") set("bad", "bad", `${tag(ev.n)} · no revisada`, ev.motivo + " Cuenta como rechazo.");
@@ -1482,10 +1295,9 @@ function pintarModo() {
 
 function pintarChip() {
   const chip = $("chip-cal"), reales = EST.filter(esReal);
-  if (!reales.length) { chip.className = "chip ok"; $("chip-cal-t").textContent = "Simulación calibrada"; }
-  else if (!listoReal()) { chip.className = "chip bad"; $("chip-cal-t").textContent = usaYolox() ? "Falta el modelo" : "Falta calibrar"; }
-  else if (usaYolox()) { chip.className = "chip ok"; $("chip-cal-t").textContent = "Detector YOLOX"; }
-  else { chip.className = "chip ok"; $("chip-cal-t").textContent = `Calibrado: ${S.refs.length} fotos`; }
+  if (!reales.length) { chip.className = "chip ok"; $("chip-cal-t").textContent = "Cámaras simuladas"; }
+  else if (!listoReal()) { chip.className = "chip " + (S.yoloxError ? "bad" : "warn"); $("chip-cal-t").textContent = S.yoloxError ? "Falta el modelo" : "Cargando el modelo…"; }
+  else { chip.className = "chip ok"; $("chip-cal-t").textContent = "Modelo cargado"; }
   $("nav-cal").hidden = !reales.length || listoReal();
 }
 
@@ -1513,7 +1325,7 @@ function avisar(ev, vig) {
   } else {
     S.alerta = { ev, mas: 0 };
     $("al-t").textContent = ev.final === "NO_REVISADA" ? "BOTELLA NO REVISADA" : ev.faltan.length === 2 ? "SIN ETIQUETAS" : `FALTA ETIQUETA ${ev.faltan[0].toUpperCase()}`;
-    $("al-p").textContent = `${tag(ev.n)} · ${hora(ev.t)} · ${ev.motivo}${ev.sombra ? " (modo sombra: se marca, no se expulsa)" : ""}`;
+    $("al-p").textContent = `${tag(ev.n)} · ${hora(ev.t)} · ${ev.motivo} Sácala de la línea.`;
     $("al-mas").textContent = "";
     $("alerta").hidden = false; $("al-ok").focus(); pausarVideos(true);
     sonar(); clearInterval(pitido); pitido = setInterval(sonar, 2000);
@@ -1582,57 +1394,18 @@ function reiniciarVigilante(st) {
 }
 function reconocer() { S.alerta = null; $("alerta").hidden = true; $("al-racha").hidden = true; clearInterval(pitido); pausarVideos(false); }
 $("al-ok").onclick = reconocer;
-$("probar-alerta").onclick = () => avisar({ n: 0, t: Date.now(), final: "RECHAZO", faltan: ["trasera"], motivo: "Prueba de la alerta.", sombra: cfg.sombra }, { racha: false });
+$("probar-alerta").onclick = () => avisar({ n: 0, t: Date.now(), final: "RECHAZO", faltan: ["trasera"], motivo: "Prueba de la alerta." }, { racha: false });
 
 document.addEventListener("keydown", e => {
   if (!$("alerta").hidden) { if (e.key === "Enter" || e.key === "Escape") { e.preventDefault(); reconocer(); } return; }
   if ((e.key === "r" || e.key === "R") && cfg.validacion && S.vista === "monitoreo" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) { e.preventDefault(); retiroOperario(); return; }
   if (e.code !== "Space" || /INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement?.tagName)) return;
   if (S.vista === "monitoreo") { e.preventDefault(); registrarAMano(); }
-  else if (S.vista === "calibracion") { e.preventDefault(); capturar(); }
 });
 
 /* =====================================================================
- * Calibración guiada por tipo de etiqueta
+ * Cámaras y modelo: vista en vivo de una cámara con lo que reconoce
  * ===================================================================== */
-const PASOS = [
-  { clase: "frontal", angulo: 0, tit: "Frontal, de frente", txt: "La etiqueta frontal mirando directo a la cámara, al centro del recuadro." },
-  { clase: "frontal", angulo: 30, tit: "Frontal girada 30° a la derecha", txt: "Gira la botella un poco: la etiqueta frontal queda cargada hacia la derecha de la imagen." },
-  { clase: "frontal", angulo: -30, tit: "Frontal girada 30° a la izquierda", txt: "Ahora para el otro lado: la frontal queda cargada hacia la izquierda." },
-  { clase: "frontal", angulo: 60, tit: "Frontal girada 60° a la derecha", txt: "Más giro: la frontal se ve en ángulo, pegada al borde derecho." },
-  { clase: "frontal", angulo: -60, tit: "Frontal girada 60° a la izquierda", txt: "La frontal en ángulo, pegada al borde izquierdo." },
-  { clase: "trasera", angulo: 0, tit: "Trasera, de frente", txt: "Da media vuelta a la botella: la etiqueta trasera mirando directo a la cámara." },
-  { clase: "trasera", angulo: 30, tit: "Trasera girada 30° a la derecha", txt: "La trasera cargada hacia la derecha de la imagen." },
-  { clase: "trasera", angulo: -30, tit: "Trasera girada 30° a la izquierda", txt: "La trasera cargada hacia la izquierda." },
-  { clase: "trasera", angulo: 60, tit: "Trasera girada 60° a la derecha", txt: "La trasera en ángulo, pegada al borde derecho." },
-  { clase: "trasera", angulo: -60, tit: "Trasera girada 60° a la izquierda", txt: "La trasera en ángulo, pegada al borde izquierdo." },
-  { clase: "lado", angulo: 90, tit: "De lado: frontal a la derecha", txt: "Botella de costado: se ve un borde de cada etiqueta. La frontal en el borde derecho y la trasera en el izquierdo." },
-  { clase: "lado", angulo: -90, tit: "De lado: frontal a la izquierda", txt: "Al revés: la frontal en el borde izquierdo y la trasera en el derecho." },
-  { clase: "vidrio", angulo: 0, tit: "Sin etiqueta", txt: "Una botella sin ninguna etiqueta, en el mismo lugar." },
-  { clase: "vidrio", angulo: 90, tit: "Sin etiqueta, girada", txt: "La misma botella sin etiqueta, girada un cuarto de vuelta." },
-];
-const CLASE_TXT = { frontal: "Etiqueta frontal", trasera: "Etiqueta trasera", lado: "Botella de lado", vidrio: "Sin etiqueta (vidrio)" };
-
-/** Dibujo visto desde arriba: la botella, sus etiquetas (frontal dorada, trasera azul) y la cámara abajo. */
-function dibujoPaso(p, tam = 150) {
-  const c = tam / 2, r = tam * 0.3, arco = (centro, ancho, color) => {
-    const pts = [];
-    for (let a = centro - ancho / 2; a <= centro + ancho / 2 + 0.1; a += 5) { const rad = a * Math.PI / 180; pts.push(`${(c + (r + 4) * Math.sin(rad)).toFixed(1)},${(c + (r + 4) * Math.cos(rad)).toFixed(1)}`); }
-    return `<polyline points="${pts.join(" ")}" fill="none" stroke="${color}" stroke-width="${tam / 22}" stroke-linecap="round"/>`;
-  };
-  // ángulo de cada etiqueta respecto de la cámara (0 = mirando a la cámara, positivo = a la derecha de la imagen)
-  let f = null, t = null;
-  if (p.clase === "frontal") { f = p.angulo; t = p.angulo + 180; }
-  if (p.clase === "trasera") { t = p.angulo; f = p.angulo + 180; }
-  if (p.clase === "lado") { f = p.angulo; t = p.angulo + 180; }
-  return `<svg viewBox="0 0 ${tam} ${tam}" aria-hidden="true">
-    <circle cx="${c}" cy="${c}" r="${r}" fill="#E3EEE6" stroke="#9FB5A6" stroke-width="2"/>
-    ${f !== null ? arco(f, 110, "#CBA14E") : ""}${t !== null ? arco(t, 90, "#3B6EA8") : ""}
-    <rect x="${c - tam * 0.08}" y="${tam * 0.88}" width="${tam * 0.16}" height="${tam * 0.09}" rx="3" fill="#0B1A2C"/>
-    <path d="M${c} ${tam * 0.87} L${c} ${c + r + 10}" stroke="#0B1A2C" stroke-width="1.5" stroke-dasharray="3 3"/>
-  </svg>`;
-}
-
 function pintarSelectCal() {
   const reales = EST.filter(e => esReal(e) && S.est[e]?.fuente);
   if (!reales.includes(S.calEst)) S.calEst = reales[0] || "A";
@@ -1648,7 +1421,7 @@ function dibujarCal(t) {
   const r = roiDe(f.imagen);
   dibujar($("mini-cv"), f.imagen, r, null, false, true);
   if (S.ahora?.cajas && performance.now() - S.tAhoraOk < 1500) dibujarCajas($("mini-cv"), r, S.ahora);
-  if (listoReal() && t - tAhora > 300 && !S.ahoraEnCurso) {   // muestra en vivo qué reconoce: sirve para revisar la calibración
+  if (listoReal() && t - tAhora > 300 && !S.ahoraEnCurso) {   // muestra en vivo qué reconoce, para apuntar la cámara
     tAhora = t; S.ahoraEnCurso = true;
     detectarReal(f.imagen, r).then(v => {
       S.ahora = v; S.tAhoraOk = performance.now();
@@ -1660,60 +1433,6 @@ function dibujarCal(t) {
   }
 }
 
-function capturar() {
-  const st = S.est[S.calEst], f = st?.fuente;
-  if (!f || !esReal(S.calEst) || !f.lista()) { alerta("Primero activa una cámara real (o un video) en Monitoreo en vivo."); return; }
-  const r = roiDe(f.imagen), p = PASOS[S.paso];
-  S.refs.push({ paso: S.paso, clase: p.clase, angulo: p.angulo, gris: Motor.grisDe(f.imagen, r), thumb: miniatura(f.imagen, r), src: "cámara " + S.calEst });
-  cambioCal();
-  if (S.refs.filter(x => x.paso === S.paso).length === 1 && S.paso < PASOS.length - 1) S.paso++;   // primera foto del paso: pasa al siguiente
-  pintarCal();
-}
-$("g-cap").onclick = capturar;
-$("g-load").onchange = async e => {
-  const p = PASOS[S.paso];
-  for (const f of e.target.files) {
-    if (/\.(heic|heif)$/i.test(f.name)) { alerta("Las fotos HEIC (iPhone) no se pueden leer en el navegador. Conviértelas a JPG con scripts/convertir_heic.py."); continue; }
-    try {
-      const bmp = await createImageBitmap(f), r = { x: 0, y: 0, w: bmp.width, h: bmp.height };
-      S.refs.push({ paso: S.paso, clase: p.clase, angulo: p.angulo, gris: Motor.grisDe(bmp, r), thumb: miniatura(bmp, r), src: "foto" });
-      bmp.close();
-    } catch { }
-  }
-  e.target.value = ""; cambioCal(); pintarCal();
-};
-$("g-ant").onclick = () => { S.paso = Math.max(0, S.paso - 1); pintarCal(); };
-$("g-sig").onclick = () => { S.paso = Math.min(PASOS.length - 1, S.paso + 1); pintarCal(); };
-function cambioCal() { recalibrar(); guardarRefs(); pintarChip(); pintarEstado(); }
-
-function pintarCal() {
-  const p = PASOS[S.paso], mias = S.refs.map((r, i) => ({ r, i })).filter(x => x.r.paso === S.paso);
-  $("g-num").textContent = S.paso + 1; $("g-tot").textContent = PASOS.length; $("g-clase").textContent = CLASE_TXT[p.clase];
-  $("g-dib").innerHTML = dibujoPaso(p); $("g-tit").textContent = p.tit; $("g-txt").textContent = p.txt;
-  $("g-cnt").textContent = `${mias.length} foto${mias.length === 1 ? "" : "s"} en este paso`;
-  $("g-refs").innerHTML = mias.map(({ r, i }) => `<div class="ref"><img src="${r.thumb}" alt=""><span class="src">${r.src}</span><button data-del="${i}" aria-label="Quitar">×</button></div>`).join("");
-  $("pasos").innerHTML = PASOS.map((q, i) => {
-    const fotos = S.refs.filter(r => r.paso === i);
-    return `<button class="paso ${i === S.paso ? "on" : ""}" data-paso="${i}">${dibujoPaso(q, 64)}<span class="pt">${i + 1}. ${q.tit}</span><span class="ps ${fotos.length ? "ok" : ""}">${fotos.length ? "✓ " + fotos.length + " foto" + (fotos.length === 1 ? "" : "s") : "pendiente"}</span></button>`;
-  }).join("");
-  document.querySelectorAll("[data-paso]").forEach(b => b.onclick = () => { S.paso = +b.dataset.paso; pintarCal(); });
-  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { S.refs.splice(+b.dataset.del, 1); cambioCal(); pintarCal(); });
-  const cuenta = k => S.refs.filter(r => r.clase === k).length, c = S.calReal, hechos = new Set(S.refs.map(r => r.paso)).size;
-  const items = [
-    [cuenta("frontal") >= 2, `${cuenta("frontal")} fotos de la frontal (mínimo 2; ideal los 5 giros)`],
-    [cuenta("trasera") >= 2, `${cuenta("trasera")} fotos de la trasera (mínimo 2; ideal los 5 giros)`],
-    [cuenta("lado") >= 2, `${cuenta("lado")} fotos de lado (recomendado: los 2 lados)`, true],
-    [cuenta("vidrio") >= 1, `${cuenta("vidrio")} fotos sin etiqueta (mínimo 1)`],
-    [hechos === PASOS.length, `${hechos} de ${PASOS.length} pasos con foto`, true],
-    [!!c, c ? `Calibrado: ${c.n.frontal} trozos de frontal, ${c.n.trasera} de trasera, ${c.n.vidrio} de vidrio` : "Todavía no está calibrado. " + S.errorCal],
-  ];
-  $("checklist").innerHTML = items.map(([ok, t, opc]) => `<div><span class="ic ${ok ? "y" : opc ? "w" : "n"}">${ok ? "✓" : "!"}</span>${t}</div>`).join("");
-}
-$("btn-borrar-cal").onclick = () => {
-  if (!confirm("¿Borrar todas las fotos de calibración?")) return;
-  S.refs = []; S.paso = 0; cambioCal(); pintarCal();
-};
-
 /* deslizadores */
 function deslizador(id, obj, k, fmt, alCambiar) {
   const el = $(id);
@@ -1721,10 +1440,8 @@ function deslizador(id, obj, k, fmt, alCambiar) {
   el.oninput = e => { obj[k] = +e.target.value; $(id + "-v").textContent = fmt(obj[k]); guardarCfg(); alCambiar?.(); };
 }
 const pc = v => v + "%";
-deslizador("tol", cfg, "tol", pc);
 deslizador("roiW", cfg, "roiW", pc, () => { for (const e of EST) S.est[e]?.disparo?.reiniciar(); });
 deslizador("roiH", cfg, "roiH", pc, () => { for (const e of EST) S.est[e]?.disparo?.reiniciar(); });
-deslizador("botella", cfg, "botella", pc, () => { clearTimeout(deslizador.t); deslizador.t = setTimeout(() => { recalibrar(); pintarCal(); }, 300); });
 deslizador("sens", cfg, "sens", v => v, () => { for (const e of EST) if (S.est[e]?.disparo) S.est[e].disparo = Disparo.crear({ umbralPx: Disparo.umbralDeSensibilidad(cfg.sens) }); });
 const rearmarEmp = () => { S.emp = Botella.crearEmparejador({ estaciones: S.modo === "una" ? ["A"] : EST, ventanaMs: cfg.ventana, desfaseMs: cfg.desfase, umbrales: umbralesFusion() }); };
 deslizador("desfase", cfg, "desfase", v => v + " ms", rearmarEmp);
@@ -1732,11 +1449,7 @@ deslizador("ventana", cfg, "ventana", v => v + " ms", rearmarEmp);
 deslizador("racha", cfg, "racha", v => v + " rechazos seguidos", () => { S.vig = Botella.crearVigilante({ racha: cfg.racha }); });
 deslizador("sim-porHora", cfg.sim, "porHora", miles);
 deslizador("sim-pRacha", cfg.sim, "pRacha", v => n1(v) + "%");
-deslizador("sim-largo", cfg.sim, "largo", v => v + " botellas");
 deslizador("sim-pSuelta", cfg.sim, "pSuelta", v => n1(v) + "%");
-deslizador("sim-mezcla", cfg.sim, "mezcla", v => `${v} / ${Math.round((100 - v) * 0.62)} / ${Math.round((100 - v) * 0.38)}`);
-deslizador("sim-luz", cfg.sim, "luz", v => "±" + v + "%");
-deslizador("sim-movida", cfg.sim, "movida", pc);
 $("sim-aplicar").onclick = () => { armar(); alerta("Simulación reiniciada con los nuevos ajustes."); };
 
 function interruptor(id, k, alCambiar) {
@@ -1744,7 +1457,6 @@ function interruptor(id, k, alCambiar) {
   // blur: si el botón queda con el foco, la barra espaciadora lo volvería a apretar en vez de registrar la botella
   $(id).onclick = () => { cfg[k] = !cfg[k]; $(id).setAttribute("aria-pressed", cfg[k]); $(id).blur(); guardarCfg(); alCambiar?.(); };
 }
-interruptor("sombra", "sombra");
 // al encender o apagar el disparo se parte de cero: sin un "sin visión" que quedó de antes
 interruptor("auto", "auto", () => { for (const e of EST) { S.est[e]?.disparo?.reiniciar(); reiniciarVigilante(S.est[e]); } });
 interruptor("sonido", "sonido");
@@ -1789,10 +1501,10 @@ function pintarRegistro() {
 $("btn-csv").onclick = () => {
   const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`, c = v => String(v ?? "").replace(".", ",");
   const lado = x => x ? [veTxt(x), c(x.cf), c(x.ct), x.fuente, x.movida ? "Sí" : "No", x.dudosa ? "Sí" : "No"] : ["no la vio", "", "", "", "", ""];
-  const filas = [["Botella", "Fecha y hora", "Producto", "Resultado", "Falta", "Modo sombra", "Motivo",
+  const filas = [["Botella", "Fecha y hora", "Producto", "Resultado", "Falta", "Motivo",
     "A ve", "A confianza frontal", "A confianza trasera", "A fuente", "A foto movida", "A dudosa",
     "B ve", "B confianza frontal", "B confianza trasera", "B fuente", "B foto movida", "B dudosa", "Verdad simulada"],
-    ...S.reg.map(ev => [tag(ev.n), new Date(ev.t).toLocaleString("es-CL"), ev.producto, { OK: "OK", RECHAZO: "Rechazo", NO_REVISADA: "No revisada" }[ev.final], (ev.faltan || []).join(" y "), ev.sombra ? "Sí" : "No", ev.motivo,
+    ...S.reg.map(ev => [tag(ev.n), new Date(ev.t).toLocaleString("es-CL"), ev.producto, { OK: "OK", RECHAZO: "Rechazo", NO_REVISADA: "No revisada" }[ev.final], (ev.faltan || []).join(" y "), ev.motivo,
       ...lado(ev.A), ...(ev.modo === "una" ? ["(1 cámara)", "", "", "", "", ""] : lado(ev.B)), ev.verdad ? ev.verdad.replace("_", " ") : ""])];
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + filas.map(f => f.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
@@ -1832,7 +1544,7 @@ function pasoEstres(t) {
     const res = st.nucleo.procesar(g, ANCHO_DISP, 168, tk);
     if (res.guardar) st.mejor = { g: q.g, centro: q.centro };
     if (res.evento === "botella" && st.mejor) {
-      const t0 = performance.now(), vista = Motor.detectar(Motor.reducir(st.mejor.g, q.w, q.h, ROI_SIM), S.calSim, cfg.tol);
+      const t0 = performance.now(), vista = Motor.detectar(Motor.reducir(st.mejor.g, q.w, q.h, ROI_SIM), S.calSim, TOL_SIM);
       st.ms += performance.now() - t0;
       if (esMovida(st, res.razon)) st.movidas++;
       st.lecturas.push({ id: st.mejor.centro, t: tk });
@@ -1899,116 +1611,6 @@ $("es-desc").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 
-/* ---------- prueba sin cámara (fotos): método antiguo, frente y reverso sin giro ---------- */
-const LADOS = { frente: "Frente", reverso: "Reverso" };
-const esHeic = f => /\.(heic|heif)$/i.test(f.name) || /heic|heif/i.test(f.type);
-// vidrio sin etiqueta simulado: degradado verde, brillo vertical, ruido y a veces reflejos y manchas
-function vidrioSimulado(semilla) {
-  const c = document.createElement("canvas"); c.width = 640; c.height = 480; const x = c.getContext("2d");
-  let s = semilla >>> 0; const r = () => (s = (s * 1103515245 + 12345) >>> 0) / 4294967296;
-  const luz = 0.7 + r() * 0.6, centro = 0.3 + r() * 0.4;
-  const g = x.createLinearGradient(0, 0, 640, 0);
-  g.addColorStop(0, `rgb(${18 * luz},${38 * luz},${26 * luz})`); g.addColorStop(centro, `rgb(${90 * luz},${120 * luz},${95 * luz})`); g.addColorStop(1, `rgb(${15 * luz},${32 * luz},${22 * luz})`);
-  x.fillStyle = g; x.fillRect(0, 0, 640, 480);
-  if (r() < .6) {
-    for (let k = 0; k < 5; k++) { x.fillStyle = `rgba(255,255,255,${0.06 + r() * 0.14})`; x.fillRect(r() * 640, 0, 14 + r() * 44, 480); }
-    for (let k = 0; k < 9; k++) { x.fillStyle = `rgba(${r() * 80},${r() * 80},${r() * 80},.33)`; x.fillRect(r() * 640, r() * 480, 30 + r() * 120, 22 + r() * 90); }
-  }
-  const d = x.getImageData(0, 0, 640, 480);
-  for (let i = 0; i < d.data.length; i += 4) { const n = (r() * 17 | 0) - 8; d.data[i] += n; d.data[i + 1] += n; d.data[i + 2] += n; }
-  x.putImageData(d, 0, 0); return c;
-}
-const D = { frente: [], reverso: [], cal: {}, prueba: {}, sinRef: {} };
-
-async function cargarDual(lado, files) {
-  const lista = [...files], heic = lista.filter(esHeic);
-  $("d-heic").hidden = !heic.length;
-  D[lado] = [];
-  for (const f of lista.filter(f => !esHeic(f))) {
-    try { const bmp = await createImageBitmap(f); D[lado].push(bmp); } catch { }
-  }
-  prepararDual();
-}
-function prepararDual() {
-  const msgs = [];
-  for (const l of Object.keys(LADOS)) {
-    const fotos = D[l];
-    if (fotos.length < 4) { D.cal[l] = null; msgs.push(`${LADOS[l]}: ${fotos.length} foto(s), faltan ${4 - fotos.length}`); continue; }
-    const nCal = Math.max(3, Math.round(fotos.length * 2 / 3)), cal = fotos.slice(0, nCal), prueba = fotos.slice(nCal);
-    const todo = r => ({ x: 0, y: 0, w: r.width, h: r.height });
-    // fotos sin etiqueta simuladas para calibrar (distintas a las de prueba)
-    D.sinRef[l] = [101, 202, 303, 404].map(sd => Motor.rasgos(vidrioSimulado(sd * (l === "frente" ? 7 : 13)), null));
-    D.cal[l] = Motor.calibrar(cal.map(b => Motor.rasgos(b, todo(b))), D.sinRef[l]);
-    D.prueba[l] = prueba.length ? prueba : cal;   // si son muy pocas, se prueba con las mismas (se avisa)
-    msgs.push(`${LADOS[l]}: ${cal.length} para calibrar, ${prueba.length || cal.length} para probar${prueba.length ? "" : " (las mismas)"}`);
-  }
-  $("d-estado").textContent = msgs.join(" · ");
-  const listo = D.cal.frente && D.cal.reverso;
-  $("d-probar").disabled = $("d-lote").disabled = !listo;
-}
-$("d-frente").onchange = e => cargarDual("frente", e.target.files);
-$("d-reverso").onchange = e => cargarDual("reverso", e.target.files);
-
-let semilla = 9001;
-const azar = (() => { let s = 12345; return () => (s = (s * 1103515245 + 12345) >>> 0) / 4294967296; })();
-function muestraLado(lado, con) {
-  if (con) {
-    const bmp = D.prueba[lado][(azar() * D.prueba[lado].length) | 0];
-    const f = azar() * 0.06, r = { x: bmp.width * f, y: bmp.height * f, w: bmp.width * (1 - 2 * f), h: bmp.height * (1 - 2 * f) };
-    return { fuente: bmp, roi: r, con: true };
-  }
-  const c = vidrioSimulado(semilla++);
-  return { fuente: c, roi: { x: 0, y: 0, w: c.width, h: c.height }, con: false };
-}
-const evaluar = (lado, m) => Motor.presencia(Motor.rasgos(m.fuente, m.roi), D.cal[lado], cfg.tol);
-
-$("d-probar").onclick = () => {
-  const res = {};
-  for (const [lado, sel] of [["frente", "d-sel-f"], ["reverso", "d-sel-r"]]) {
-    const m = muestraLado(lado, $(sel).value === "con"), p = evaluar(lado, m);
-    res[lado] = p;
-    const box = $(lado === "frente" ? "d-res-f" : "d-res-r"), cv = box.querySelector("canvas"), x = cv.getContext("2d");
-    x.fillStyle = "#0C1420"; x.fillRect(0, 0, cv.width, cv.height);
-    const k = Math.min(cv.width / m.roi.w, cv.height / m.roi.h), w = m.roi.w * k, h = m.roi.h * k;
-    x.drawImage(m.fuente, m.roi.x, m.roi.y, m.roi.w, m.roi.h, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
-    box.className = "side-res " + (p.presente ? "ok" : "bad");
-    box.querySelector(".res").outerHTML = p.presente ? '<span class="res ok"><span class="d"></span>Etiqueta presente</span>' : '<span class="res bad"><span class="d"></span>Falta etiqueta</span>';
-    box.querySelector(".why").textContent = p.motivo;
-  }
-  const pasa = res.frente.presente && res.reverso.presente;
-  const falta = Object.keys(LADOS).filter(l => !res[l].presente).map(l => LADOS[l].toLowerCase());
-  $("d-verdict").className = "verdict " + (pasa ? "ok" : "bad");
-  $("d-vw").textContent = pasa ? "Pasa" : (cfg.sombra ? "Se marca" : "Rechazo");
-  $("d-vp").textContent = pasa ? "La botella tiene sus dos etiquetas." : `Falta la etiqueta del ${falta.join(" y del ")}.${cfg.sombra ? " En modo sombra se marca, pero no se expulsa." : ""}`;
-  $("d-uno").hidden = false;
-};
-
-$("d-n").oninput = e => $("d-n-v").textContent = e.target.value;
-$("d-p").oninput = e => $("d-p-v").textContent = e.target.value + "%";
-$("d-lote").onclick = async () => {
-  const N = +$("d-n").value, p = +$("d-p").value / 100, btn = $("d-lote");
-  btn.disabled = true;
-  let faltantes = 0, detectadas = 0, escapes = 0, buenas = 0, buenasRech = 0;
-  for (let i = 0; i < N; i++) {
-    const conF = azar() >= p, conR = azar() >= p;
-    const okF = evaluar("frente", muestraLado("frente", conF)).presente;
-    const okR = evaluar("reverso", muestraLado("reverso", conR)).presente;
-    const pasa = okF && okR;
-    if (conF && conR) { buenas++; if (!pasa) buenasRech++; }
-    else { faltantes++; if (pasa) escapes++; else detectadas++; }
-    if (i % 20 === 0) { $("d-lote-t").textContent = `Revisando ${i + 1} de ${N}…`; await new Promise(r => setTimeout(r)); }
-  }
-  $("d-lote-t").textContent = `${N} botellas revisadas.`;
-  $("t-falt").textContent = faltantes; $("t-det").textContent = detectadas; $("t-esc").textContent = escapes; $("t-fr").textContent = buenasRech;
-  const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
-  const pocas = Object.keys(LADOS).filter(l => D.prueba[l].length < 3).map(l => LADOS[l].toLowerCase());
-  $("t-txt").innerHTML = `De ${faltantes} botellas con alguna etiqueta faltante, detectó <b>${detectadas} (${pct(detectadas, faltantes)}%)</b> y dejó pasar <b>${escapes}</b>. De ${buenas} botellas con sus dos etiquetas, rechazó por error <b>${buenasRech} (${pct(buenasRech, buenas)}%)</b>.<br><br>` +
-    `El sistema prefiere equivocarse rechazando: exige que se vea textura de etiqueta <i>y</i> que se parezca a las de referencia, para que no pase ninguna botella sin etiqueta. ` +
-    `Los rechazos por error bajan con más fotos de referencia${pocas.length ? ` (hoy hay muy pocas del ${pocas.join(" y del ")})` : ""}. ` +
-    `Las botellas sin etiqueta de esta prueba son simuladas: para confirmar el resultado hacen falta fotos reales.`;
-  $("d-lote-res").hidden = false; btn.disabled = false;
-};
-
 /* ---------- avisos ---------- */
 function alerta(t) {
   const d = document.createElement("div");
@@ -2018,7 +1620,7 @@ function alerta(t) {
 }
 
 /* ---------- inicio ---------- */
-pintarCal(); pintarEstado(); pintarChip(); pintarFeed(); pintarRespaldo(); armar(); S.respaldo.iniciar();
+pintarEstado(); pintarChip(); pintarFeed(); pintarRespaldo(); armar(); S.respaldo.iniciar();
 </script>
 </body>
 </html>
